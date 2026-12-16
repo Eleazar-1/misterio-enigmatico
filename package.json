@@ -1,0 +1,34 @@
+{
+  "name": "misterio-enigmatico",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Juego web multijugador de enigmas de lógica sobre una matriz numérica",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "seed:build": "node scripts/build-seed.js",
+    "supabase:local": "node scripts/local-supabase.js",
+    "load-test": "node scripts/load-test.js",
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.3"
+  }
+}
