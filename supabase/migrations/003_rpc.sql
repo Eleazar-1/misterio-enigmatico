@@ -196,7 +196,7 @@ begin
 end $$;
 
 create function public.server_time() returns bigint
-language sql volatile set search_path = '' as $$
+language sql volatile security definer set search_path = '' as $$
   select private.epoch_ms(clock_timestamp())
 $$;
 

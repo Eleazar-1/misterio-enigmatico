@@ -27,6 +27,8 @@ if (!url || !anonKey) {
 const GAMES = Number(process.argv[2] ?? 10);
 const MOVES = Number(process.argv[3] ?? 15);
 const run = Date.now().toString(36);
+// Supabase rechaza dominios de ejemplo en el registro: contra un proyecto real, indica uno tuyo.
+const DOMAIN = process.env.LOAD_TEST_EMAIL_DOMAIN ?? 'example.com';
 
 // Las respuestas salen de la migración: el robot necesita acertar para conquistar.
 const answers = new Map([...readFileSync(new URL('../supabase/migrations/005_seed_solutions.sql', import.meta.url), 'utf8')
@@ -42,7 +44,7 @@ async function createPlayer(name) {
   const storage = { getItem: (k) => memory.get(k) ?? null, setItem: (k, v) => memory.set(k, v), removeItem: (k) => memory.delete(k) };
   const http = createHttp({ url, anonKey });
   const auth = createAuth({ http, storage });
-  const ok = await auth.signUp({ email: `${name}@example.com`, password: `clave-${run}`, username: name });
+  const ok = await auth.signUp({ email: `${name}@${DOMAIN}`, password: `clave-${run}`, username: name });
   if (!ok) throw new Error('Desactiva "Confirm email" en Authentication → Providers para esta prueba');
   return { db: createDb(http), rpc: createRpc(http), realtime: createRealtime({ url, anonKey, getToken: auth.getToken }) };
 }

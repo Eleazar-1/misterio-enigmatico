@@ -286,6 +286,10 @@ describe('seguridad', () => {
   });
 });
 
+it('la hora del servidor llega en milisegundos', async () => {
+  expect(Math.abs(await call(ana, 'server_time') - Date.now())).toBeLessThan(5000);
+});
+
 it('los nombres repetidos o ausentes no rompen el registro', async () => {
   const again = await createUser(db, `ana${n}`, `otra${n}@example.com`);
   expect((await profile(again)).username).toMatch(new RegExp(`^ana${n}-`));
