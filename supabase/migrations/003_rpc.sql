@@ -238,6 +238,7 @@ begin
     exit when v_id is not null;   -- si el código ya existía, se prueba otro
   end loop;
 
+  insert into public.game_heartbeats (game_id, player) values (v_id, 1);
   return jsonb_build_object('id', v_id, 'code', v_code);
 end $$;
 
@@ -291,7 +292,8 @@ begin
   update public.games
   set status = 'playing', started_at = now(), ends_at = now() + interval '6 minutes'
   where id = p_game_id;
-  insert into public.game_heartbeats (game_id, player) values (p_game_id, 1), (p_game_id, 2);
+  insert into public.game_heartbeats (game_id, player) values (p_game_id, 1), (p_game_id, 2)
+  on conflict (game_id, player) do update set last_seen = now();
   perform private.emit(p_game_id, 'state', '{"status":"playing"}');
 end $$;
 
@@ -454,7 +456,7 @@ create function public.ping_game(p_game_id uuid) returns void
 language sql security definer set search_path = '' as $$
   update public.game_heartbeats h set last_seen = now()
   from public.games g
-  where h.game_id = p_game_id and g.id = h.game_id and g.status = 'playing'
+  where h.game_id = p_game_id and g.id = h.game_id and g.status in ('waiting', 'playing')
     and auth.uid() = case h.player when 1 then g.host_id else g.guest_id end
 $$;
 

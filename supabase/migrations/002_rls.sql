@@ -10,7 +10,7 @@ alter table public.puzzle_solutions enable row level security;  -- sin política
 alter table public.solo_progress    enable row level security;
 alter table public.games            enable row level security;
 alter table public.game_steals      enable row level security;
-alter table public.game_heartbeats  enable row level security;  -- sin políticas
+alter table public.game_heartbeats  enable row level security;
 alter table public.game_moves       enable row level security;
 
 -- Supabase concede todo por defecto: se retira y se da solo lo necesario.
@@ -22,7 +22,7 @@ grant update (username) on public.profiles to authenticated;
 grant select (id, chapter, title, type, kind, difficulty, points, statement, options, config)
   on public.puzzles to authenticated;             -- ni "hints" ni "explanation"
 grant select on public.solo_progress, public.games, public.waiting_games,
-                public.game_steals, public.game_moves to authenticated;
+                public.game_steals, public.game_moves, public.game_heartbeats to authenticated;
 
 create policy "perfiles públicos (ranking)" on public.profiles
   for select to anon, authenticated using (true);
@@ -41,6 +41,9 @@ create policy "participantes o salas públicas en espera" on public.games
     (select auth.uid()) in (host_id, guest_id)
     or (status = 'waiting' and is_public)
   );
+
+create policy "latidos (los usa la vista waiting_games)" on public.game_heartbeats
+  for select to authenticated using (true);
 
 create policy "mis robos en curso" on public.game_steals
   for select to authenticated using (exists (

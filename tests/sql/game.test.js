@@ -85,6 +85,16 @@ describe('salas', () => {
     expect((await queryAs(db, leo, 'select id from public.waiting_games')).map((r) => r.id)).not.toContain(open.id);
   });
 
+  it('la sala desaparece de la lista si su anfitrión deja de latir, y vuelve si regresa', async () => {
+    const { id } = await call(ana, 'create_game');
+    const listed = async () =>
+      (await queryAs(db, eva, 'select id from public.waiting_games')).some((r) => r.id === id);
+    await db.query(`update public.game_heartbeats set last_seen = now() - interval '1 minute' where game_id = $1`, [id]);
+    expect(await listed()).toBe(false);
+    await call(ana, 'ping_game', { p_game_id: id });
+    expect(await listed()).toBe(true);
+  });
+
   it('no empieza sin los dos listos ni si lo pide el invitado', async () => {
     const { id, code } = await call(ana, 'create_game');
     await expect(call(ana, 'start_game', { p_game_id: id })).rejects.toThrow('not_ready');

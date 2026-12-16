@@ -127,8 +127,9 @@ create view public.waiting_games with (security_invoker = true) as
   select g.id, g.code, p.username as host_name, g.created_at
   from public.games g
   join public.profiles p on p.id = g.host_id
+  join public.game_heartbeats h on h.game_id = g.id and h.player = 1
   where g.status = 'waiting' and g.is_public and g.guest_id is null
-    and g.created_at > now() - interval '2 hours';
+    and h.last_seen > now() - interval '45 seconds';  -- el anfitrión sigue ahí
 
 -- Al registrarse en Auth se crea el perfil con el nombre de detective elegido.
 -- Nunca falla: si el nombre no sirve o ya existe, se le añade un sufijo.
