@@ -1,0 +1,1100 @@
+[
+  {
+    "id": 1,
+    "chapter": 1,
+    "title": "El reloj de la torre",
+    "type": "number",
+    "kind": null,
+    "difficulty": 1,
+    "points": 20,
+    "statement": "El reloj de la plaza tarda 5 segundos en dar las 6 campanadas. ¿Cuántos segundos tarda en dar las 12?",
+    "options": null,
+    "config": {
+      "asker": "relojero",
+      "figure": "clock"
+    },
+    "hints": [
+      "No cuentes campanadas: cuenta los silencios que hay entre ellas.",
+      "Entre 6 campanadas hay 5 silencios, así que cada silencio dura 1 segundo.",
+      "Entre 12 campanadas hay uno menos de 12 silencios, de 1 segundo cada uno."
+    ],
+    "explanation": "6 campanadas tienen 5 intervalos de 1 segundo. 12 campanadas tienen 11 intervalos: 11 segundos."
+  },
+  {
+    "id": 2,
+    "chapter": 1,
+    "title": "Escalones de la biblioteca",
+    "type": "number",
+    "kind": null,
+    "difficulty": 1,
+    "points": 20,
+    "statement": "Un gato sube 3 peldaños cada minuto, pero al final de cada minuto resbala 2. La escalera tiene 10 peldaños. ¿En qué minuto llega arriba?",
+    "options": null,
+    "config": {
+      "asker": "bibliotecaria",
+      "figure": "stairs"
+    },
+    "hints": [
+      "Cada minuto completo gana un solo peldaño.",
+      "Cuando llega arriba ya no resbala: el último minuto es distinto a los demás.",
+      "Al final del minuto 7 está en el peldaño 7. ¿Qué pasa en el siguiente?"
+    ],
+    "explanation": "Al final del minuto 7 está en el peldaño 7; en el minuto 8 sube 3 y llega al 10 antes de resbalar."
+  },
+  {
+    "id": 3,
+    "chapter": 1,
+    "title": "La familia del panadero",
+    "type": "number",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "En la familia del panadero, cada chico tiene tantos hermanos como hermanas. Cada chica tiene el doble de hermanos que de hermanas. ¿Cuántos hijos e hijas hay en total?",
+    "options": null,
+    "config": {
+      "asker": "panadero"
+    },
+    "hints": [
+      "Nadie se cuenta a sí mismo como hermano o hermana.",
+      "Por lo que dicen los chicos, hay exactamente un chico más que chicas.",
+      "Prueba con 3 chicas: cada una tiene 2 hermanas y debería tener 4 hermanos."
+    ],
+    "explanation": "Son 4 chicos y 3 chicas: cada chico tiene 3 hermanos y 3 hermanas; cada chica, 4 hermanos y 2 hermanas. En total, 7."
+  },
+  {
+    "id": 4,
+    "chapter": 1,
+    "title": "Perlas del joyero",
+    "type": "number",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "Hay 9 perlas iguales a la vista, pero una pesa un poco más. Con una balanza de dos platos, ¿cuántas pesadas necesitas como mínimo para encontrarla con seguridad?",
+    "options": null,
+    "config": {
+      "asker": "joyero",
+      "figure": "scale"
+    },
+    "hints": [
+      "No hace falta poner todas las perlas en la balanza.",
+      "Haz tres grupos de 3 y compara dos de ellos: siempre sabrás en qué grupo está.",
+      "Tras la primera pesada quedan 3 perlas, y con esas basta una pesada más."
+    ],
+    "explanation": "Primero, 3 contra 3: se sabe qué grupo tiene la pesada. Después, 1 contra 1 dentro de ese grupo. Bastan 2 pesadas."
+  },
+  {
+    "id": 5,
+    "chapter": 1,
+    "title": "Cerillas en la posada",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "Con cerillas está escrito «X + I = IX», que es falso. ¿Cómo puedes quitar UNA sola cerilla para que la igualdad sea cierta?",
+    "options": [
+      "Quitar la vertical del +",
+      "Quitar una cerilla de la X",
+      "Quitar la I de la izquierda",
+      "Es imposible"
+    ],
+    "config": {
+      "asker": "posadera",
+      "figure": "matches"
+    },
+    "hints": [
+      "Los números romanos no son lo único que está hecho con cerillas.",
+      "IX es 9. ¿Qué operación entre X e I da 9?",
+      "Necesitas una resta: ¿qué le sobra al signo + para ser un −?"
+    ],
+    "explanation": "Al quitar la vertical del + queda X − I = IX, es decir, 10 − 1 = 9."
+  },
+  {
+    "id": 6,
+    "chapter": 1,
+    "title": "La barquera del río",
+    "type": "interactive",
+    "kind": "river",
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Bruno debe cruzar el río con un gato, un ratón y un queso. En la barca solo caben él y una cosa más. Si se quedan solos, el gato se come al ratón y el ratón se come el queso. Cruza a todos con el mínimo de viajes posible.",
+    "options": null,
+    "config": {
+      "asker": "barquera",
+      "min_moves": 7,
+      "bonus": true
+    },
+    "hints": [
+      "El gato y el queso se llevan muy bien: pueden quedarse solos.",
+      "El ratón cruza primero. Y no tengas miedo de traer algo de vuelta.",
+      "Ratón; vuelve solo; gato; vuelve con el ratón; queso; vuelve solo; y por último el ratón."
+    ],
+    "explanation": "Primero el ratón; vuelve solo; lleva el gato; regresa con el ratón; lleva el queso; vuelve solo; lleva el ratón. Son 7 viajes."
+  },
+  {
+    "id": 7,
+    "chapter": 1,
+    "title": "Tres vecinos",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Ana dice: «Benito miente». Benito dice: «Carla miente». Carla dice: «Ana y Benito mienten». ¿Quién dice la verdad?",
+    "options": [
+      "Solo Ana",
+      "Solo Benito",
+      "Solo Carla",
+      "Ana y Carla"
+    ],
+    "config": {
+      "asker": "alcaldesa"
+    },
+    "hints": [
+      "Supón que una persona dice la verdad y comprueba si todo encaja.",
+      "Si Carla dijera la verdad, Benito mentiría… y entonces, ¿qué pasaría con lo que dice Ana?",
+      "Carla miente. ¿Quién ha dicho precisamente eso?"
+    ],
+    "explanation": "Si Carla dijera la verdad, Benito mentiría y entonces Ana diría la verdad: contradicción. Carla miente, así que Benito dice la verdad y Ana miente."
+  },
+  {
+    "id": 8,
+    "chapter": 1,
+    "title": "El mapa rasgado",
+    "type": "interactive",
+    "kind": "slide",
+    "difficulty": 2,
+    "points": 30,
+    "statement": "El mapa de Villabruma se ha roto en pedazos. Desliza las piezas hacia el hueco hasta recomponerlo. El hueco debe quedar abajo a la derecha.",
+    "options": null,
+    "config": {
+      "asker": "bruno"
+    },
+    "hints": [
+      "Completa primero la fila de arriba y no la vuelvas a deshacer.",
+      "Después coloca la columna izquierda: quedará un cuadrado de 2×2 que solo hay que girar.",
+      "El orden final, por filas, es 1-2-3, 4-5-6, 7-8 y el hueco."
+    ],
+    "explanation": "El mapa queda recompuesto con las piezas en orden: 1-2-3, 4-5-6, 7-8 y el hueco al final."
+  },
+  {
+    "id": 9,
+    "chapter": 1,
+    "title": "Monedas del mercado",
+    "type": "number",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "En el mercado solo hay monedas de 3 y de 5 céntimos. ¿Cuál es la mayor cantidad de céntimos que NO se puede pagar exactamente?",
+    "options": null,
+    "config": {
+      "asker": "panadero"
+    },
+    "hints": [
+      "Haz una lista: 1, 2, 3… y marca las cantidades que sí se pueden pagar.",
+      "Si puedes pagar tres cantidades seguidas, puedes pagar todas las siguientes sumando 3.",
+      "El 8, el 9 y el 10 se pueden pagar. Mira justo antes."
+    ],
+    "explanation": "8 = 3+5, 9 = 3+3+3 y 10 = 5+5; a partir de ahí se suma 3. El 7 es imposible."
+  },
+  {
+    "id": 10,
+    "chapter": 1,
+    "title": "La edad de la florista",
+    "type": "number",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "Una madre tiene el triple de edad que su hija. Dentro de 12 años tendrá el doble. ¿Cuántos años tiene ahora la hija?",
+    "options": null,
+    "config": {
+      "asker": "florista"
+    },
+    "hints": [
+      "Las dos cumplirán 12 años más, no solo la hija.",
+      "Si la hija tiene H años, la madre tiene 3H. Escribe la igualdad dentro de 12 años.",
+      "3H + 12 = 2H + 24. Solo queda despejar H."
+    ],
+    "explanation": "3H + 12 = 2(H + 12), de donde H = 12. La madre tiene 36; dentro de 12 años tendrán 24 y 48."
+  },
+  {
+    "id": 11,
+    "chapter": 2,
+    "title": "La serie del relojero",
+    "type": "number",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "El relojero ha grabado estos números en una tapa: 2, 3, 5, 9, 17… ¿Cuál es el siguiente?",
+    "options": null,
+    "config": {
+      "asker": "relojero"
+    },
+    "hints": [
+      "Fíjate en cuánto aumenta cada vez.",
+      "Los saltos son 1, 2, 4, 8…",
+      "Cada número es el doble del anterior menos 1: calcula 2 × 17 − 1."
+    ],
+    "explanation": "Cada número es el doble del anterior menos 1: 2 × 17 − 1 = 33."
+  },
+  {
+    "id": 12,
+    "chapter": 2,
+    "title": "Baldosas de la plaza",
+    "type": "number",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "La plaza es una cuadrícula de 4×4 baldosas. ¿Cuántos cuadrados de cualquier tamaño hay en total?",
+    "options": null,
+    "config": {
+      "asker": "alcaldesa",
+      "figure": "grid4"
+    },
+    "hints": [
+      "No todos los cuadrados son de una sola baldosa.",
+      "Cuenta por separado los de 1×1, 2×2, 3×3 y 4×4.",
+      "Hay 16 de 1×1, 9 de 2×2, 4 de 3×3 y 1 de 4×4."
+    ],
+    "explanation": "16 + 9 + 4 + 1 = 30 cuadrados."
+  },
+  {
+    "id": 13,
+    "chapter": 2,
+    "title": "El triángulo del vitral",
+    "type": "number",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Un vitral triangular está dividido en 9 triangulitos (3 por lado). ¿Cuántos triángulos de cualquier tamaño hay en total?",
+    "options": null,
+    "config": {
+      "asker": "bibliotecaria",
+      "figure": "stained"
+    },
+    "hints": [
+      "Los hay de tres tamaños distintos.",
+      "Los medianos están formados por 4 triangulitos: hay uno en cada esquina.",
+      "9 pequeños, 3 medianos y el vitral entero."
+    ],
+    "explanation": "9 pequeños + 3 medianos + 1 grande = 13 triángulos."
+  },
+  {
+    "id": 14,
+    "chapter": 2,
+    "title": "Los cuatro guardianes",
+    "type": "interactive",
+    "kind": "guardians",
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Coloca 4 guardianes en un patio de 4×4 de modo que ninguno comparta fila, columna ni diagonal con otro.",
+    "options": null,
+    "config": {
+      "asker": "alcaldesa"
+    },
+    "hints": [
+      "Habrá exactamente un guardián en cada fila y en cada columna.",
+      "Ninguno puede estar en una esquina.",
+      "En la primera fila, colócalo en la segunda casilla; en la segunda fila, en la cuarta."
+    ],
+    "explanation": "Solo hay dos soluciones, una reflejo de la otra: columnas 2-4-1-3 o 3-1-4-2."
+  },
+  {
+    "id": 15,
+    "chapter": 2,
+    "title": "Las jarras de la fuente",
+    "type": "interactive",
+    "kind": "jugs",
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Con una jarra de 3 litros y otra de 5 litros, y toda el agua de la fuente, deja exactamente 4 litros en la jarra grande.",
+    "options": null,
+    "config": {
+      "asker": "barquera",
+      "min_moves": 6
+    },
+    "hints": [
+      "Al pasar agua de una jarra a otra, lo que sobra es una cantidad útil.",
+      "Llena la de 5 y viértela en la de 3: te quedan 2 litros.",
+      "Guarda esos 2 litros en la jarra pequeña, llena otra vez la grande y completa la pequeña."
+    ],
+    "explanation": "Llena la de 5, vierte en la de 3, vacía la de 3, pasa los 2 litros, llena la de 5 y completa la de 3 (le falta 1 litro): quedan 4. Son 6 acciones."
+  },
+  {
+    "id": 16,
+    "chapter": 2,
+    "title": "El tren del túnel",
+    "type": "number",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "Un tren de 200 metros va a 20 metros por segundo y cruza un túnel de 400 metros. ¿Cuántos segundos pasan desde que la locomotora entra hasta que el último vagón sale?",
+    "options": null,
+    "config": {
+      "asker": "cartero",
+      "figure": "train"
+    },
+    "hints": [
+      "Cuando la locomotora sale, el tren todavía no ha salido.",
+      "La locomotora recorre el túnel y, además, la longitud del propio tren.",
+      "Son 600 metros a 20 metros por segundo."
+    ],
+    "explanation": "Recorre 400 + 200 = 600 metros a 20 m/s: 30 segundos."
+  },
+  {
+    "id": 17,
+    "chapter": 2,
+    "title": "Calcetines a oscuras",
+    "type": "number",
+    "kind": null,
+    "difficulty": 1,
+    "points": 20,
+    "statement": "En un cajón hay 10 calcetines negros y 10 blancos. Sin luz, ¿cuántos debes sacar como mínimo para tener seguro un par del mismo color?",
+    "options": null,
+    "config": {
+      "asker": "sastre"
+    },
+    "hints": [
+      "Ponte en el peor de los casos.",
+      "Solo hay dos colores.",
+      "Si los dos primeros son de distinto color, ¿qué pasa con el siguiente?"
+    ],
+    "explanation": "Con 2 pueden ser de distinto color, pero el tercero coincide por fuerza con uno de ellos: 3."
+  },
+  {
+    "id": 18,
+    "chapter": 2,
+    "title": "Guantes del sastre",
+    "type": "number",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "En una caja hay 5 pares de guantes rojos y 5 pares de guantes azules, todos mezclados. A oscuras, ¿cuántos guantes debes sacar como mínimo para asegurarte de tener un par del mismo color que se pueda poner (izquierdo y derecho)?",
+    "options": null,
+    "config": {
+      "asker": "sastre"
+    },
+    "hints": [
+      "Un guante no es un calcetín: hay izquierdos y derechos.",
+      "En el peor de los casos, todos los que sacas son de la misma mano.",
+      "Hay 10 guantes izquierdos en total. Necesitas uno más."
+    ],
+    "explanation": "En el peor caso sacas los 10 izquierdos sin formar ningún par; el undécimo completa uno seguro."
+  },
+  {
+    "id": 19,
+    "chapter": 2,
+    "title": "El baile del ayuntamiento",
+    "type": "number",
+    "kind": null,
+    "difficulty": 1,
+    "points": 20,
+    "statement": "Seis invitados se saludan dándose la mano, una vez cada pareja. ¿Cuántos apretones de manos hay?",
+    "options": null,
+    "config": {
+      "asker": "alcaldesa"
+    },
+    "hints": [
+      "Cada invitado da la mano a otros 5.",
+      "Si multiplicas 6 por 5, cuentas cada saludo dos veces.",
+      "Divide 30 entre 2."
+    ],
+    "explanation": "6 × 5 / 2 = 15 apretones."
+  },
+  {
+    "id": 20,
+    "chapter": 2,
+    "title": "La torre del relojero",
+    "type": "interactive",
+    "kind": "hanoi",
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Mueve los 3 engranajes de la barra izquierda a la derecha. Solo puedes mover uno cada vez y nunca poner uno grande sobre uno pequeño.",
+    "options": null,
+    "config": {
+      "asker": "relojero",
+      "min_moves": 7,
+      "bonus": true
+    },
+    "hints": [
+      "Para mover el grande, los otros dos tienen que estar en la barra del medio.",
+      "Empieza llevando el pequeño a la barra de la derecha.",
+      "Pequeño a 3, mediano a 2, pequeño a 2, grande a 3, pequeño a 1, mediano a 3, pequeño a 3."
+    ],
+    "explanation": "Con 3 engranajes hacen falta 2³ − 1 = 7 movimientos: pequeño→3, mediano→2, pequeño→2, grande→3, pequeño→1, mediano→3, pequeño→3."
+  },
+  {
+    "id": 21,
+    "chapter": 3,
+    "title": "La carta cifrada",
+    "type": "text",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "Un mensaje dice «NJTUFSJP». Cada letra se ha cambiado por la siguiente del abecedario. ¿Qué palabra es?",
+    "options": null,
+    "config": {
+      "asker": "cartero",
+      "figure": "letter"
+    },
+    "hints": [
+      "Retrocede una letra en el abecedario (aquí no interviene la Ñ).",
+      "La N era una M y la J era una I.",
+      "M-I-S-T-E-R… y acaba en vocal."
+    ],
+    "explanation": "Retrocediendo una letra cada vez: N→M, J→I, T→S, U→T, F→E, S→R, J→I, P→O. La palabra es MISTERIO."
+  },
+  {
+    "id": 22,
+    "chapter": 3,
+    "title": "Las hermanas del farero",
+    "type": "text",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "Dos niñas nacieron el mismo día, del mismo año y de la misma madre, pero no son gemelas ni mellizas. ¿Qué son?",
+    "options": null,
+    "config": {
+      "asker": "farolero"
+    },
+    "hints": [
+      "Nadie ha dicho que aquel día solo nacieran dos niñas.",
+      "¿Y si hubiera otra hermana más?",
+      "Si fueran dos serían gemelas o mellizas; pero son tres."
+    ],
+    "explanation": "Son trillizas: hay una tercera hermana que nació el mismo día."
+  },
+  {
+    "id": 23,
+    "chapter": 3,
+    "title": "El calendario de la bibliotecaria",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "Si anteayer fue jueves, ¿qué día será pasado mañana?",
+    "options": [
+      "Domingo",
+      "Lunes",
+      "Martes",
+      "Sábado"
+    ],
+    "config": {
+      "asker": "bibliotecaria"
+    },
+    "hints": [
+      "Averigua primero qué día es hoy.",
+      "Si anteayer fue jueves, ayer fue viernes.",
+      "Hoy es sábado. Avanza dos días."
+    ],
+    "explanation": "Anteayer jueves, ayer viernes, hoy sábado, mañana domingo, pasado mañana lunes."
+  },
+  {
+    "id": 24,
+    "chapter": 3,
+    "title": "Tres viajeros",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 1,
+    "points": 20,
+    "statement": "Ana, Luis y Marta llevan una maleta cada uno: roja, verde y azul. Ana no lleva la roja. Luis lleva la verde. ¿Quién lleva la roja?",
+    "options": [
+      "Ana",
+      "Luis",
+      "Marta"
+    ],
+    "config": {
+      "asker": "cartero"
+    },
+    "hints": [
+      "Empieza por lo que se sabe seguro: la maleta de Luis.",
+      "La roja no es de Ana. Tampoco de Luis.",
+      "Solo queda una persona."
+    ],
+    "explanation": "Luis lleva la verde y Ana no lleva la roja, así que la roja es de Marta (y la azul, de Ana)."
+  },
+  {
+    "id": 25,
+    "chapter": 3,
+    "title": "El pastel de cumpleaños",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "¿Cómo se corta un pastel en 8 trozos iguales con solo 3 cortes rectos?",
+    "options": [
+      "Dos cortes verticales en cruz y uno horizontal por la mitad de la altura",
+      "Tres cortes verticales paralelos",
+      "Tres cortes verticales por el centro",
+      "Es imposible"
+    ],
+    "config": {
+      "asker": "panadero"
+    },
+    "hints": [
+      "Un pastel no es un dibujo: también tiene altura.",
+      "Con dos cortes en cruz salen 4 trozos. Hay que duplicarlos de una vez.",
+      "El tercer corte no es vertical."
+    ],
+    "explanation": "Dos cortes verticales en cruz dan 4 trozos; uno horizontal a media altura los duplica: 8."
+  },
+  {
+    "id": 26,
+    "chapter": 3,
+    "title": "El ladrillo del albañil",
+    "type": "number",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "Un ladrillo pesa 1 kg más medio ladrillo. ¿Cuántos kg pesa el ladrillo?",
+    "options": null,
+    "config": {
+      "asker": "posadera"
+    },
+    "hints": [
+      "No es 1,5: imagina una balanza con un ladrillo entero en un plato.",
+      "Quita medio ladrillo de cada plato.",
+      "Medio ladrillo pesa 1 kg."
+    ],
+    "explanation": "Si un ladrillo es 1 kg más medio ladrillo, el otro medio pesa 1 kg: el ladrillo entero pesa 2 kg."
+  },
+  {
+    "id": 27,
+    "chapter": 3,
+    "title": "Lápiz y goma",
+    "type": "number",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "Un lápiz y una goma cuestan 1,10 € juntos. El lápiz cuesta 1 € más que la goma. ¿Cuántos céntimos cuesta la goma?",
+    "options": null,
+    "config": {
+      "asker": "bibliotecaria"
+    },
+    "hints": [
+      "La primera respuesta que viene a la cabeza no es correcta: compruébala sumando.",
+      "Si la goma costara 10 céntimos, el lápiz costaría 1,10 € y juntos 1,20 €.",
+      "Quita 1 € del total: quedan 10 céntimos para dos veces la goma."
+    ],
+    "explanation": "Goma 5 céntimos y lápiz 1,05 €: suman 1,10 € y se diferencian en 1 €."
+  },
+  {
+    "id": 28,
+    "chapter": 3,
+    "title": "Las tres palancas del sótano",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Fuera del sótano hay tres palancas; solo una enciende la bombilla de dentro. Puedes mover las palancas cuanto quieras, pero solo puedes entrar una vez. ¿Cómo sabes cuál es?",
+    "options": [
+      "Subir la 1 unos minutos, bajarla, subir la 2 y entrar: encendida = 2, apagada y caliente = 1, apagada y fría = 3",
+      "Subirlas todas a la vez",
+      "Subir la 1 y la 2 y entrar",
+      "No se puede"
+    ],
+    "config": {
+      "asker": "farolero"
+    },
+    "hints": [
+      "Una bombilla da algo más que luz.",
+      "Una bombilla que ha estado encendida un rato queda caliente.",
+      "Combina dos señales: si luce y, si no luce, si está caliente o fría."
+    ],
+    "explanation": "Encendida = palanca 2; apagada y caliente = palanca 1; apagada y fría = palanca 3. El calor es la tercera pista."
+  },
+  {
+    "id": 29,
+    "chapter": 3,
+    "title": "El cuadrado del archivero",
+    "type": "interactive",
+    "kind": "magicSquare",
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Coloca los números del 1 al 9, sin repetir, en la cuadrícula de 3×3 para que todas las filas, columnas y diagonales sumen 15.",
+    "options": null,
+    "config": {
+      "asker": "bibliotecaria"
+    },
+    "hints": [
+      "El número del centro participa en cuatro sumas: tiene que ser el mediano.",
+      "El 5 va en el centro y los pares van en las esquinas.",
+      "Una solución empieza con la fila 2-7-6."
+    ],
+    "explanation": "El centro es siempre 5 y las esquinas son pares. Una solución: 2-7-6, 9-5-1, 4-3-8; las demás son giros y reflejos."
+  },
+  {
+    "id": 30,
+    "chapter": 3,
+    "title": "La carta del cartero",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "¿Cuál de estas cuatro figuras se puede dibujar sin levantar el lápiz ni repetir ningún trazo?",
+    "options": [
+      "La casita",
+      "El cuadrado con diagonales",
+      "Los dos cuadrados",
+      "La estrella en el círculo"
+    ],
+    "config": {
+      "asker": "cartero",
+      "figure": "euler"
+    },
+    "hints": [
+      "Cuenta cuántas líneas salen de cada vértice.",
+      "Si de un vértice sale un número impar de líneas, el dibujo tiene que empezar o acabar en él.",
+      "Solo puede haber dos vértices impares. Míralo en la figura que tiene tejado."
+    ],
+    "explanation": "La casita solo tiene 2 vértices con un número impar de líneas (las dos esquinas de abajo); las demás figuras tienen 4 o más."
+  },
+  {
+    "id": 31,
+    "chapter": 4,
+    "title": "El rebaño de la colina",
+    "type": "number",
+    "kind": null,
+    "difficulty": 1,
+    "points": 20,
+    "statement": "Un pastor tiene 17 ovejas. Se escapan todas menos 9. ¿Cuántas le quedan?",
+    "options": null,
+    "config": {
+      "asker": "pastor"
+    },
+    "hints": [
+      "Léelo otra vez, despacio.",
+      "No hay que restar nada.",
+      "«Todas menos 9» significa que esas 9 no se escapan."
+    ],
+    "explanation": "Se escapan todas menos 9: le quedan 9."
+  },
+  {
+    "id": 32,
+    "chapter": 4,
+    "title": "Meses del almanaque",
+    "type": "number",
+    "kind": null,
+    "difficulty": 1,
+    "points": 20,
+    "statement": "¿Cuántos meses del año tienen 28 días?",
+    "options": null,
+    "config": {
+      "asker": "bibliotecaria"
+    },
+    "hints": [
+      "La pregunta no dice «solo 28 días».",
+      "¿Enero tiene día 28? ¿Y julio?",
+      "Todos los meses tienen, al menos, 28 días."
+    ],
+    "explanation": "Todos los meses tienen al menos 28 días: los 12."
+  },
+  {
+    "id": 33,
+    "chapter": 4,
+    "title": "Las mechas del farol",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 4,
+    "points": 50,
+    "statement": "Tienes dos mechas. Cada una tarda 1 hora en consumirse, pero arde de forma irregular. ¿Cómo mides exactamente 45 minutos?",
+    "options": [
+      "Encender la A por ambos extremos y la B por uno; cuando se acabe la A, encender el otro extremo de la B",
+      "Cortar una mecha en cuartos",
+      "Encender las dos por un extremo",
+      "Encender la A por el centro"
+    ],
+    "config": {
+      "asker": "farolero"
+    },
+    "hints": [
+      "Una mecha se puede encender por más de un sitio.",
+      "Una mecha encendida por los dos extremos dura 30 minutos, aunque arda de forma irregular.",
+      "45 = 30 + 15. A la segunda mecha le quedará media hora cuando se acabe la primera."
+    ],
+    "explanation": "La A, encendida por los dos extremos, tarda 30 minutos. A la B le quedan entonces 30 minutos, que ardiendo por los dos extremos son 15. Total: 45."
+  },
+  {
+    "id": 34,
+    "chapter": 4,
+    "title": "Letras en el muelle",
+    "type": "text",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "En los postes del muelle hay pintadas estas letras: U, D, T, C, C, S… ¿Qué letra va en el siguiente poste?",
+    "options": null,
+    "config": {
+      "asker": "barquera",
+      "figure": "posts"
+    },
+    "hints": [
+      "Los postes están en orden. ¿Qué dirías al contarlos?",
+      "Son iniciales de palabras muy conocidas.",
+      "Uno, Dos, Tres, Cuatro, Cinco, Seis…"
+    ],
+    "explanation": "Son las iniciales de uno, dos, tres, cuatro, cinco, seis y siete: S."
+  },
+  {
+    "id": 35,
+    "chapter": 4,
+    "title": "Los condados de la comarca",
+    "type": "interactive",
+    "kind": "mapColoring",
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Pinta las 6 regiones del mapa con solo 3 colores sin que dos regiones vecinas tengan el mismo.",
+    "options": null,
+    "config": {
+      "asker": "elvira"
+    },
+    "hints": [
+      "A, B y C se tocan entre sí: necesitan tres colores distintos.",
+      "D toca a B y a C, así que solo puede tener el color de A.",
+      "Por la misma razón, E lleva el color de B. F solo tiene que ser distinta de E."
+    ],
+    "explanation": "A, B y C llevan colores distintos; D repite el de A, E repite el de B y F cualquiera distinto del de E. Por ejemplo: 1-2-3-1-2-1."
+  },
+  {
+    "id": 36,
+    "chapter": 4,
+    "title": "El coche del médico",
+    "type": "number",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "El médico va al pueblo vecino a 30 km/h y vuelve por la misma carretera a 60 km/h. ¿Cuál es su velocidad media en km/h en todo el viaje?",
+    "options": null,
+    "config": {
+      "asker": "medico"
+    },
+    "hints": [
+      "No es 45: pasa más tiempo yendo despacio que deprisa.",
+      "Imagina que el pueblo está a 60 km y calcula el tiempo total.",
+      "Son 120 km en 2 + 1 = 3 horas."
+    ],
+    "explanation": "Si hay 60 km, tarda 2 h en ir y 1 h en volver: 120 km en 3 h, 40 km/h de media."
+  },
+  {
+    "id": 37,
+    "chapter": 4,
+    "title": "La polilla de la estantería",
+    "type": "number",
+    "kind": null,
+    "difficulty": 4,
+    "points": 50,
+    "statement": "Tres tomos de 4 cm de grosor cada uno están en orden (1, 2, 3) de izquierda a derecha, con los lomos hacia ti. Una polilla va en línea recta de la primera página del tomo 1 a la última página del tomo 3. ¿Cuántos cm recorre? (Las tapas no cuentan.)",
+    "options": null,
+    "config": {
+      "asker": "bibliotecaria",
+      "figure": "books"
+    },
+    "hints": [
+      "Imagina que coges el tomo 1 de la estantería y lo abres. ¿En qué lado estaba su primera página?",
+      "Con el lomo hacia ti, la primera página queda a la derecha del libro.",
+      "La primera página del tomo 1 toca el tomo 2, y la última del tomo 3 también."
+    ],
+    "explanation": "En la estantería, la primera página del tomo 1 está pegada al tomo 2 y la última del tomo 3 también: solo atraviesa el tomo 2, es decir, 4 cm."
+  },
+  {
+    "id": 38,
+    "chapter": 4,
+    "title": "Las agujas del reloj",
+    "type": "number",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "¿Cuántas veces se superponen las agujas de un reloj en 12 horas?",
+    "options": null,
+    "config": {
+      "asker": "relojero",
+      "figure": "clock"
+    },
+    "hints": [
+      "No es una vez cada hora exacta.",
+      "Tras las 12:00, la siguiente coincidencia es hacia la 1:05; luego, hacia las 2:11…",
+      "Entre las 11 y la 1 solo coinciden una vez: a las 12 en punto."
+    ],
+    "explanation": "Se superponen cada 12/11 de hora (unos 65 minutos y medio): 11 veces en 12 horas."
+  },
+  {
+    "id": 39,
+    "chapter": 4,
+    "title": "Vino y agua",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Hay un vaso de vino y otro de agua, con la misma cantidad. Pasas una cucharada de vino al vaso de agua, remueves y devuelves una cucharada de la mezcla al vaso de vino. ¿Hay más vino en el agua o más agua en el vino?",
+    "options": [
+      "Más vino en el agua",
+      "Más agua en el vino",
+      "Exactamente lo mismo",
+      "Depende de la cuchara"
+    ],
+    "config": {
+      "asker": "posadera"
+    },
+    "hints": [
+      "No hace falta calcular la mezcla: fíjate en cuánto líquido hay al final en cada vaso.",
+      "Cada vaso acaba con la misma cantidad que tenía al principio.",
+      "Lo que falta de vino en un vaso ha sido sustituido justo por agua."
+    ],
+    "explanation": "Cada vaso acaba con el mismo volumen que al principio, así que el vino que falta en uno es igual al agua que lo sustituye: exactamente lo mismo."
+  },
+  {
+    "id": 40,
+    "chapter": 4,
+    "title": "El número del farolero",
+    "type": "number",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Soy un número de dos cifras que suman 9. Si invierto mis cifras, aumento en 27. ¿Quién soy?",
+    "options": null,
+    "config": {
+      "asker": "farolero"
+    },
+    "hints": [
+      "La segunda cifra es mayor que la primera.",
+      "Al invertir las cifras, la diferencia es 9 veces lo que se llevan entre ellas.",
+      "Las cifras se diferencian en 3 y suman 9."
+    ],
+    "explanation": "Las cifras suman 9 y se diferencian en 27 / 9 = 3: son 3 y 6. El número es 36 (63 − 36 = 27)."
+  },
+  {
+    "id": 41,
+    "chapter": 5,
+    "title": "Calles de la ciudad vieja",
+    "type": "number",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "El barrio es una cuadrícula de 3×3 manzanas. Desde la esquina inferior izquierda a la superior derecha, avanzando solo hacia la derecha o hacia arriba, ¿cuántos caminos distintos hay?",
+    "options": null,
+    "config": {
+      "asker": "elvira",
+      "figure": "streets"
+    },
+    "hints": [
+      "Cada camino tiene 3 pasos a la derecha y 3 hacia arriba.",
+      "Anota en cada cruce de cuántas formas se llega: es la suma del cruce de abajo y el de la izquierda.",
+      "Son las formas de elegir 3 pasos de entre 6: (6 × 5 × 4) / (3 × 2 × 1)."
+    ],
+    "explanation": "Hay que elegir cuáles de los 6 pasos van a la derecha: C(6,3) = 20 caminos."
+  },
+  {
+    "id": 42,
+    "chapter": 5,
+    "title": "El dado del tahúr",
+    "type": "number",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "En un dado, las caras opuestas suman 7. Ves las caras 1, 2 y 3. ¿Cuánto suman las caras que no ves?",
+    "options": null,
+    "config": {
+      "asker": "posadera",
+      "figure": "dice"
+    },
+    "hints": [
+      "¿Cuánto suman todas las caras de un dado?",
+      "1 + 2 + 3 + 4 + 5 + 6 = 21.",
+      "A 21 réstale lo que ves."
+    ],
+    "explanation": "Las seis caras suman 21; las visibles suman 6. Las ocultas suman 15."
+  },
+  {
+    "id": 43,
+    "chapter": 5,
+    "title": "Las pesas del boticario",
+    "type": "number",
+    "kind": null,
+    "difficulty": 4,
+    "points": 50,
+    "statement": "¿Cuántas pesas necesitas como mínimo para pesar cualquier número entero de kg del 1 al 40, pudiendo poner pesas en los dos platos de la balanza?",
+    "options": null,
+    "config": {
+      "asker": "medico",
+      "figure": "scale"
+    },
+    "hints": [
+      "Si una pesa va en el plato de la mercancía, resta en vez de sumar.",
+      "Cada pesa tiene tres posibilidades: plato izquierdo, plato derecho o fuera.",
+      "Prueba con potencias de 3: 1, 3, 9…"
+    ],
+    "explanation": "Con 1, 3, 9 y 27 se consigue todo hasta 1 + 3 + 9 + 27 = 40. Con 3 pesas solo hay (3³ − 1) / 2 = 13 pesos posibles. Hacen falta 4."
+  },
+  {
+    "id": 44,
+    "chapter": 5,
+    "title": "Las farolas de la verja",
+    "type": "interactive",
+    "kind": "lightsOut",
+    "difficulty": 4,
+    "points": 50,
+    "statement": "Al pulsar una farola cambian ella y sus vecinas de arriba, abajo, izquierda y derecha. Apágalas todas.",
+    "options": null,
+    "config": {
+      "asker": "farolero"
+    },
+    "hints": [
+      "El orden en que las pulsas no importa, y pulsar dos veces la misma es como no pulsarla.",
+      "Ve por filas: usa las farolas de una fila para apagar las que siguen encendidas justo encima.",
+      "Elige qué pulsas en la primera fila (solo hay 8 posibilidades), limpia hacia abajo y, si la última fila no queda apagada, prueba con otra elección."
+    ],
+    "explanation": "Cada farola se pulsa como mucho una vez y el orden da igual: basta elegir la primera fila y limpiar hacia abajo."
+  },
+  {
+    "id": 45,
+    "chapter": 5,
+    "title": "Los sacos del banquero",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 4,
+    "points": 50,
+    "statement": "Hay 10 sacos de monedas; en uno de ellos, todas pesan 9 g en vez de 10 g. Con UNA sola pesada en una báscula, ¿cómo sabes cuál es?",
+    "options": [
+      "Coger 1 moneda del saco 1, 2 del saco 2… 10 del saco 10 y ver cuántos gramos faltan respecto a 550",
+      "Pesar una moneda de cada saco",
+      "Pesar los sacos de dos en dos",
+      "Es imposible"
+    ],
+    "config": {
+      "asker": "banquero"
+    },
+    "hints": [
+      "No tienes por qué coger la misma cantidad de monedas de cada saco.",
+      "Haz que cada saco deje una «huella» distinta en el peso total.",
+      "Si del saco n coges n monedas, faltarán n gramos."
+    ],
+    "explanation": "Con 1 + 2 + … + 10 = 55 monedas, el peso debería ser 550 g. Si faltan n gramos, es el saco n."
+  },
+  {
+    "id": 46,
+    "chapter": 5,
+    "title": "El cubo del pintor",
+    "type": "number",
+    "kind": null,
+    "difficulty": 3,
+    "points": 40,
+    "statement": "Un cubo de 3×3×3 pintado por fuera se corta en 27 cubitos iguales. ¿Cuántos cubitos tienen exactamente 2 caras pintadas?",
+    "options": null,
+    "config": {
+      "asker": "elvira",
+      "figure": "cube"
+    },
+    "hints": [
+      "Los de las esquinas tienen 3 caras pintadas; los del centro de cada cara, 1.",
+      "Los que buscas están en las aristas, pero no en las esquinas.",
+      "Hay uno en cada arista. ¿Cuántas aristas tiene un cubo?"
+    ],
+    "explanation": "Hay uno en el centro de cada arista y un cubo tiene 12 aristas: 12."
+  },
+  {
+    "id": 47,
+    "chapter": 5,
+    "title": "La cola de la escuela",
+    "type": "number",
+    "kind": null,
+    "difficulty": 2,
+    "points": 30,
+    "statement": "Clara es la 7.ª de la fila contando por delante y también la 7.ª contando por detrás. ¿Cuántos niños y niñas hay en la fila?",
+    "options": null,
+    "config": {
+      "asker": "bruno"
+    },
+    "hints": [
+      "¿Cuántos hay delante de Clara?",
+      "Hay 6 delante y 6 detrás.",
+      "No te olvides de contar a Clara."
+    ],
+    "explanation": "6 delante + Clara + 6 detrás = 13."
+  },
+  {
+    "id": 48,
+    "chapter": 5,
+    "title": "Seis cerillas",
+    "type": "number",
+    "kind": null,
+    "difficulty": 4,
+    "points": 50,
+    "statement": "¿Cuál es el mínimo de cerillas para formar 4 triángulos equiláteros iguales cuyo lado sea una cerilla entera?",
+    "options": null,
+    "config": {
+      "asker": "posadera"
+    },
+    "hints": [
+      "Sobre la mesa no lo conseguirás con el mínimo.",
+      "Cada cerilla puede ser lado de dos triángulos a la vez.",
+      "Levanta una pirámide de base triangular y cuenta sus aristas."
+    ],
+    "explanation": "Una pirámide de base triangular (tetraedro) tiene 4 caras y 6 aristas: 6 cerillas."
+  },
+  {
+    "id": 49,
+    "chapter": 5,
+    "title": "Los tres cofres mal etiquetados",
+    "type": "choice",
+    "kind": null,
+    "difficulty": 4,
+    "points": 50,
+    "statement": "Tres cofres tienen las etiquetas «Oro», «Plata» y «Oro y plata». TODAS están mal puestas. Puedes sacar una sola moneda de un solo cofre, sin mirar dentro. ¿De cuál la sacas para saber el contenido de los tres?",
+    "options": [
+      "Oro",
+      "Plata",
+      "Oro y plata",
+      "Da igual"
+    ],
+    "config": {
+      "asker": "banquero"
+    },
+    "hints": [
+      "Aprovecha que todas las etiquetas mienten.",
+      "¿En qué cofre estás seguro de que hay un solo metal?",
+      "El que dice tener mezcla no la tiene: una moneda te dice de qué es."
+    ],
+    "explanation": "El cofre «Oro y plata» tiene un solo metal, y la moneda revela cuál. Como las otras dos etiquetas también mienten, el resto se deduce."
+  },
+  {
+    "id": 50,
+    "chapter": 5,
+    "title": "La caja fuerte de la alcaldía",
+    "type": "number",
+    "kind": null,
+    "difficulty": 5,
+    "points": 80,
+    "statement": "La caja fuerte se abre con un código de 3 cifras distintas. Alguien dejó anotados sus intentos y lo que averiguó con cada uno. ¿Cuál es el código?",
+    "options": null,
+    "config": {
+      "asker": "elvira",
+      "figure": "safe",
+      "clues": [
+        [
+          "135",
+          "Una cifra correcta y en su sitio"
+        ],
+        [
+          "246",
+          "Ninguna cifra correcta"
+        ],
+        [
+          "357",
+          "Una cifra correcta, pero mal colocada"
+        ],
+        [
+          "891",
+          "Dos cifras correctas, ambas mal colocadas"
+        ],
+        [
+          "750",
+          "Ninguna cifra correcta"
+        ]
+      ]
+    },
+    "hints": [
+      "Empieza por los intentos sin ninguna cifra correcta y tacha todas sus cifras.",
+      "Tras tachar 0, 2, 4, 5, 6 y 7, en «135» solo pueden ser correctos el 1 o el 3. Mira entonces «357».",
+      "El 3 va en medio. El 8 y el 9 son correctos, pero no están donde dice «891»."
+    ],
+    "explanation": "Se descartan 2, 4, 6, 7, 5 y 0. «357» obliga a que haya un 3, y «135» lo sitúa en medio. De «891» salen el 8 y el 9: el 8 no va primero, así que el código es 938."
+  }
+]
