@@ -268,6 +268,8 @@ Cada conquista se envía a los dos jugadores.
 
 ## 9. Créditos
 
-Todos los textos de ambientación, personajes, ilustraciones SVG y sonidos (sintetizados con WebAudio) son propios. Los enigmas se basan en problemas clásicos de lógica, redactados para este juego.
+Todos los textos de ambientación, personajes, ilustraciones SVG, efectos de sonido (WebAudio) y la música `villabruma.mp3` (compuesta en `scripts/build-music.js`) son propios.
+
+La música suena en bucle y se quita con el botón de la nota o desde el perfil. Para usar otra pieza solo en tu ordenador, guárdala como `public/musica/local.m4a`: Git la ignora y no se publica. Los enigmas se basan en problemas clásicos de lógica, redactados para este juego.
 
 Tipografías de Google Fonts, con licencia [SIL OFL 1.1](https://openfontlicense.org): IM Fell English SC, EB Garamond y Old Standard TT.

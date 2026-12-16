@@ -3,6 +3,7 @@ import { auth, db, loadPuzzles, refreshProfile } from '../../services.js';
 import { navigate } from '../../router.js';
 import { action, page, rankingTable, toast } from '../components/common.js';
 import { h } from '../dom.js';
+import { isMusicOn, setMusic } from '../music.js';
 import { isMuted, play, setMuted } from '../sound.js';
 
 export async function rankingView() {
@@ -40,7 +41,9 @@ export async function profileView() {
       stat(`${solved.length}/${puzzles.size}`, 'enigmas'), stat(firstTry, 'a la primera')),
     nameForm,
     h('label', { class: 'check' },
-      h('input', { type: 'checkbox', checked: !isMuted(), onchange: (event) => { setMuted(!event.target.checked); play('success'); } }), 'Sonidos'),
+      h('input', { type: 'checkbox', checked: isMusicOn(), onchange: (event) => setMusic(event.target.checked) }), 'Música'),
+    h('label', { class: 'check' },
+      h('input', { type: 'checkbox', checked: !isMuted(), onchange: (event) => { setMuted(!event.target.checked); play('success'); } }), 'Efectos de sonido'),
     h('div', { class: 'row' },
       h('a', { class: 'btn', href: '#/ranking' }, 'Ver ranking'),
       h('button', { class: 'btn danger', onclick: action(async () => { navigate('/'); await auth.signOut(); }) }, 'Cerrar sesión'))),

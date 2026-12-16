@@ -3,6 +3,7 @@ import { auth, store } from '../../services.js';
 import { art, h } from '../dom.js';
 import { CHARACTERS, icons } from '../assets/art.js';
 import { errorMessage } from '../messages.js';
+import { musicButton } from '../music.js';
 
 /**
  * Aviso breve (región aria-live en index.html). Es un popover que se vuelve a abrir con
@@ -46,7 +47,7 @@ export function header() {
   ] : [])));
   const el = h('header', { class: 'top' },
     h('a', { class: 'brand', href: '#/' }, art(icons.lens, 'icon'), 'Misterio Enigmático'),
-    auth.user && stats);
+    h('div', { class: 'top-right' }, auth.user && stats, musicButton()));
   return { el, destroy: stop };
 }
 

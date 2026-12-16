@@ -1,6 +1,7 @@
 import './ui/styles/main.css';
 import { isConfigured } from './config.js';
 import { h } from './ui/dom.js';
+import { startMusic } from './ui/music.js';
 
 const root = document.getElementById('app');
 
@@ -13,6 +14,7 @@ if (!isConfigured) {
     import('./router.js'), import('./ui/views/public.js'), import('./ui/views/home.js'), import('./ui/views/solo.js'),
     import('./ui/views/people.js'), import('./ui/views/room.js'), import('./ui/views/game.js'),
   ]);
+  startMusic();
   startRouter(root, [
     { path: '/', view: homeView, guest: pub.splashView }, // sin sesión, la portada
     { path: '/login', view: pub.loginView, isPublic: true, guestOnly: true },

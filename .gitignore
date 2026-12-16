@@ -8,3 +8,7 @@ coverage
 supabase/.temp
 *.log
 .DS_Store
+
+# Música con derechos de autor: solo para uso local, no se publica
+*.mp4
+public/musica/local.*

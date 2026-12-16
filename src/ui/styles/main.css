@@ -66,6 +66,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .top-stats { display: flex; align-items: center; gap: 0.8rem; min-width: 0; font-size: 1rem; }
 .top-stats .points, .candles { white-space: nowrap; font-family: var(--number); }
 .top-stats .icon, .candles .icon { color: var(--gold); margin-right: 0.2rem; }
+.top-right { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.music-toggle { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; font-size: 1.25rem; color: var(--gold); background: none; border: 1px solid currentColor; border-radius: 50%; cursor: pointer; }
+.music-toggle[aria-pressed='true'] .slash { display: none; }
+.music-toggle[aria-pressed='false'] { color: #b9a58a; }
+.music-toggle.floating { position: absolute; top: 0.8rem; right: 0.8rem; z-index: 2; color: var(--paper); background: var(--ink); }
 .who { color: var(--paper); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .paper {

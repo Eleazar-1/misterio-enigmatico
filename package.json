@@ -16,6 +16,7 @@
     "test:coverage": "vitest run --coverage",
     "lint": "eslint .",
     "seed:build": "node scripts/build-seed.js",
+    "music:build": "node scripts/build-music.js",
     "supabase:local": "node scripts/local-supabase.js",
     "load-test": "node scripts/load-test.js",
     "prepare": "husky || true"

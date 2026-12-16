@@ -4,10 +4,12 @@ import { navigate, takeReturnPath } from '../../router.js';
 import { CHARACTERS, icons, logo, villageMap } from '../assets/art.js';
 import { action, toast } from '../components/common.js';
 import { art, h } from '../dom.js';
+import { musicButton } from '../music.js';
 
 export const splashView = () => ({
   el: h('main', { class: 'splash' },
     art(villageMap, 'splash-map'),
+    musicButton('floating'),
     h('div', { class: 'splash-card' },
       h('h1', {}, art(logo, 'logo', 'Misterio Enigmático')),
       h('p', {}, 'Villabruma, 1907. La niebla ha bajado del río, el reloj de la torre da una hora que no existe y todos los vecinos tienen una pregunta que nadie sabe responder.'),
@@ -20,6 +22,7 @@ const field = (label, props) => h('label', { class: 'field' }, h('span', {}, lab
 function formPage(title, intro, form, footer) {
   return {
     el: h('main', { class: 'page narrow' },
+      musicButton('floating'),
       h('a', { class: 'logo-link', href: '#/', 'aria-label': 'Portada' }, art(logo, 'logo small')),
       h('section', { class: 'paper framed' }, h('h1', {}, title), h('p', {}, intro), form, footer)),
   };
