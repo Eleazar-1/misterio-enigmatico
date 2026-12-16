@@ -1,0 +1,69 @@
+{
+  "cellValues": [
+    { "difficulty": 1, "idx": 0, "expected": 10 },
+    { "difficulty": 5, "idx": 24, "expected": 50 },
+    { "difficulty": 2, "idx": 2, "expected": 20 },
+    { "difficulty": 2, "idx": 6, "expected": 30 },
+    { "difficulty": 3, "idx": 13, "expected": 40 },
+    { "difficulty": 1, "idx": 12, "expected": 40 },
+    { "difficulty": 5, "idx": 12, "expected": 80 }
+  ],
+  "soloPoints": [
+    { "base": 20, "fails": 0, "perfect": false, "expected": 20 },
+    { "base": 30, "fails": 1, "perfect": false, "expected": 27 },
+    { "base": 40, "fails": 6, "perfect": false, "expected": 16 },
+    { "base": 80, "fails": 50, "perfect": false, "expected": 32 },
+    { "base": 40, "fails": 0, "perfect": true, "expected": 50 },
+    { "base": 40, "fails": 2, "perfect": true, "expected": 42 }
+  ],
+  "merges": [
+    {
+      "name": "conquista sin bloque",
+      "owners": [1,1,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,2],
+      "vals":   [0,20,20,20,20, 20,30,30,30,20, 20,30,40,30,20, 20,30,30,30,20, 20,20,20,20,0],
+      "merged": [0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0],
+      "player": 1, "idx": 2, "expected": null
+    },
+    {
+      "name": "bloque simple en la esquina, con la base",
+      "owners": [1,1,0,0,0, 1,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,2],
+      "vals":   [0,20,20,20,20, 20,30,30,30,20, 20,30,40,30,20, 20,30,30,30,20, 20,20,20,20,0],
+      "merged": [0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0],
+      "player": 1, "idx": 6, "expected": 0
+    },
+    {
+      "name": "dos bloques posibles: gana el de mayor valor",
+      "owners": [1,1,1,0,0, 1,0,1,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,2],
+      "vals":   [0,20,20,20,20, 20,30,30,30,20, 20,30,40,30,20, 20,30,30,30,20, 20,20,20,20,0],
+      "merged": [0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0],
+      "player": 1, "idx": 6, "expected": 1
+    },
+    {
+      "name": "a igualdad de valor gana el de índice menor",
+      "owners": [1,0,0,0,0, 0,2,2,2,0, 0,2,0,2,0, 0,2,2,2,0, 0,0,0,0,2],
+      "vals":   [0,20,20,20,20, 20,30,30,30,20, 20,30,40,30,20, 20,30,30,30,20, 20,20,20,20,0],
+      "merged": [0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0],
+      "player": 2, "idx": 12, "expected": 6
+    },
+    {
+      "name": "una casilla ya fusionada no puede fusionarse otra vez",
+      "owners": [1,1,1,0,0, 1,1,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,2],
+      "vals":   [0,40,20,20,20, 40,60,30,30,20, 20,30,40,30,20, 20,30,30,30,20, 20,20,20,20,0],
+      "merged": [1,1,0,0,0, 1,1,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0],
+      "player": 1, "idx": 7, "expected": null
+    },
+    {
+      "name": "no se salta de un borde al contrario",
+      "owners": [1,0,0,0,1, 1,0,0,0,0, 1,0,0,0,0, 0,0,0,0,0, 0,0,0,0,2],
+      "vals":   [0,20,20,20,20, 20,30,30,30,20, 20,30,40,30,20, 20,30,30,30,20, 20,20,20,20,0],
+      "merged": [0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0],
+      "player": 1, "idx": 9, "expected": null
+    }
+  ],
+  "winners": [
+    { "name": "más puntos", "owners": [1,1,0,2], "vals": [0,30,10,20], "expected": 1 },
+    { "name": "gana el invitado", "owners": [1,1,2,2], "vals": [0,10,40,0], "expected": 2 },
+    { "name": "mismos puntos, más casillas", "owners": [1,1,1,2], "vals": [0,10,10,20], "expected": 1 },
+    { "name": "empate total", "owners": [1,1,2,2], "vals": [0,20,20,0], "expected": 0 }
+  ]
+}
