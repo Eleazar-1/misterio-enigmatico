@@ -19,6 +19,7 @@ export function createRpc(http) {
 
     submitSoloAnswer: (puzzleId, answer, hintsUsed = 0) =>
       call('submit_solo_answer', { p_puzzle_id: puzzleId, p_answer: answer, p_hints_used: hintsUsed }),
+    useDuelHint: (gameId, slot, n) => call('use_duel_hint', { p_game_id: gameId, p_slot: slot, p_n: n }),
     useHint: (puzzleId, n) => call('use_hint', { p_puzzle_id: puzzleId, p_n: n }),
   };
 }

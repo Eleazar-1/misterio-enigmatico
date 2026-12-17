@@ -30,6 +30,9 @@ const profile = async (id) => (await db.query('select * from public.profiles whe
 const emitted = async (id) =>
   (await db.query('select event, payload from realtime.messages where topic = $1 order by id', [`game:${id}`])).rows;
 const answer = (puzzleId) => solutions.get(puzzleId)[0];
+/** Respuesta de un enigma del duelo (solo legible como administrador). */
+const duelAnswer = async (id, slot) =>
+  (await db.query('select answer from public.game_puzzles where game_id = $1 and slot = $2', [id, slot])).rows[0].answer;
 
 async function startedGame() {
   const { id, code } = await call(ana, 'create_game', { p_is_public: true });
@@ -50,11 +53,13 @@ const setCells = async (id, cells) => {
 };
 
 describe('salas', () => {
-  it('crea una sala con código válido, 25 enigmas distintos y las bases', async () => {
+  it('crea una sala con código válido, 25 enigmas generados distintos y las bases', async () => {
     const { id, code } = await call(ana, 'create_game', { p_is_public: true });
     const game = await gameRow(id);
     expect(isValidRoomCode(code)).toBe(true);
-    expect(new Set(game.puzzle_ids).size).toBe(25);
+    expect(game.puzzle_ids).toEqual(Array.from({ length: 25 }, (_, i) => i));
+    const { rows } = await db.query('select statement, config from public.game_puzzles where game_id = $1', [id]);
+    expect(new Set(rows.map((r) => r.statement + JSON.stringify(r.config))).size).toBe(25);
     expect([game.owners[0], game.owners[24], game.vals[0], game.vals[24]]).toEqual([1, 2, 0, 0]);
     expect(Math.min(...game.vals.slice(1, 24))).toBeGreaterThanOrEqual(10);
     expect(Math.max(...game.vals)).toBeLessThanOrEqual(80);
@@ -119,7 +124,7 @@ describe('jugadas', () => {
   it('conquista, emite un diff mínimo y actualiza el marcador', async () => {
     const id = await startedGame();
     const before = await gameRow(id);
-    const result = await submit(ana, id, 1, answer(before.puzzle_ids[1]));
+    const result = await submit(ana, id, 1, await duelAnswer(id, before.puzzle_ids[1]));
     expect(result).toMatchObject({ correct: true, claimed: true, version: 1 });
     expect(result.explanation).toBeTruthy();
     const after = await gameRow(id);
@@ -131,7 +136,7 @@ describe('jugadas', () => {
   it('si el rival se adelanta, la respuesta llega tarde', async () => {
     const id = await startedGame();
     await setCells(id, { 11: 1, 13: 2 });
-    const text = answer((await gameRow(id)).puzzle_ids[12]);
+    const text = await duelAnswer(id, (await gameRow(id)).puzzle_ids[12]);
     const results = await Promise.all([submit(ana, id, 12, text), submit(leo, id, 12, text)]);
     expect(results.map((r) => r.claimed).sort()).toEqual([false, true]);
     expect(results.find((r) => !r.claimed).reason).toBe('taken');
@@ -145,8 +150,8 @@ describe('jugadas', () => {
     const wrong = await submit(ana, id, 12, 'xyz');
     expect(wrong.correct).toBe(false);
     expect(wrong.lock_until - Date.now()).toBeGreaterThan(13_000);
-    expect((await submit(ana, id, 12, answer(puzzle))).reason).toBe('locked');
-    expect((await submit(leo, id, 12, answer(puzzle))).claimed).toBe(true);
+    expect((await submit(ana, id, 12, await duelAnswer(id, puzzle))).reason).toBe('locked');
+    expect((await submit(leo, id, 12, await duelAnswer(id, puzzle))).claimed).toBe(true);
     expect((await emitted(id)).some((m) => m.event === 'lock' && m.payload.player === 1)).toBe(true);
   });
 
@@ -164,13 +169,13 @@ describe('jugadas', () => {
     const id = await startedGame();
     await setCells(id, { 1: 1, 2: 2 });
     const game = await gameRow(id);
-    const first = await submit(ana, id, 2, answer(game.puzzle_ids[2]), true);
+    const first = await submit(ana, id, 2, await duelAnswer(id, game.puzzle_ids[2]), true);
     expect(first).toMatchObject({ correct: true, claimed: false });
     expect(game.puzzle_ids).not.toContain(first.extra_puzzle_id);
     const pending = await queryAs(db, ana, 'select cell, puzzle_id from public.game_steals where not done');
     expect(pending).toEqual([{ cell: 2, puzzle_id: first.extra_puzzle_id }]);
     expect(await queryAs(db, leo, 'select * from public.game_steals')).toEqual([]);
-    const second = await submit(ana, id, 2, answer(first.extra_puzzle_id), true);
+    const second = await submit(ana, id, 2, await duelAnswer(id, first.extra_puzzle_id), true);
     expect(second.claimed).toBe(true);
     expect((await gameRow(id)).owners[2]).toBe(1);
   });
@@ -179,7 +184,7 @@ describe('jugadas', () => {
     const id = await startedGame();
     await setCells(id, { 1: 1, 5: 1, 7: 2 });
     const before = await gameRow(id);
-    const result = await submit(ana, id, 6, answer(before.puzzle_ids[6]));
+    const result = await submit(ana, id, 6, await duelAnswer(id, before.puzzle_ids[6]));
     expect(result.diff).toMatchObject({ b: 0, val: before.vals[6] * 2 });
     const after = await gameRow(id);
     expect(after.score_host).toBe(2 * (before.vals[1] + before.vals[5] + before.vals[6]));
@@ -197,7 +202,7 @@ describe('final de la partida', () => {
       const free = attackableCells(client, player).filter((c) => client.owners[c] === 0);
       if (free.length === 0) continue;
       const cell = free[Math.floor(random() * free.length)];
-      const { diff } = await submit(users[player], id, cell, answer(client.puzzleIds[cell]));
+      const { diff } = await submit(users[player], id, cell, await duelAnswer(id, client.puzzleIds[cell]));
       client = applyDiff(client, diff).board;
     }
     const row = await gameRow(id);
@@ -236,6 +241,55 @@ describe('final de la partida', () => {
     expect(await call(ana, 'claim_abandonment', { p_game_id: id })).toBe(false);
     expect(await call(leo, 'claim_abandonment', { p_game_id: id })).toBe(true);
     expect((await gameRow(id)).winner).toBe(2);
+  });
+});
+
+describe('enigmas del duelo', () => {
+  it('dos partidas no comparten enigmas (salvo los dos minijuegos)', async () => {
+    const statements = async (user) => {
+      const { id } = await call(user, 'create_game');
+      const { rows } = await db.query(
+        `select statement || config as s from public.game_puzzles where game_id = $1 and type <> 'interactive'`, [id]);
+      return rows.map((r) => r.s);
+    };
+    const first = await statements(ana);
+    const second = await statements(leo);
+    // Alguna coincidencia suelta es posible en plantillas con pocas variantes.
+    expect(second.filter((s) => first.includes(s)).length).toBeLessThanOrEqual(6);
+  });
+
+  it('nadie los ve hasta que empieza la partida, y nunca la respuesta', async () => {
+    const { id, code } = await call(ana, 'create_game');
+    const see = (user) => queryAs(db, user, `select slot, statement from public.game_puzzles where game_id = '${id}'`);
+    expect(await see(ana)).toEqual([]);
+    await call(leo, 'join_game', { p_code: code });
+    await call(ana, 'set_ready', { p_game_id: id });
+    await call(leo, 'set_ready', { p_game_id: id });
+    await call(ana, 'start_game', { p_game_id: id });
+    expect(await see(leo)).toHaveLength(25);
+    expect(await see(eva)).toEqual([]);
+    for (const column of ['answer', 'hints', 'explanation']) {
+      await expect(queryAs(db, ana, `select ${column} from public.game_puzzles`)).rejects.toThrow(/permission denied/);
+    }
+  });
+
+  it('vende las pistas en orden, una sola vez y por separado a cada jugador', async () => {
+    const id = await startedGame();
+    const hint = (user, k) => call(user, 'use_duel_hint', { p_game_id: id, p_slot: 1, p_n: k });
+    await expect(hint(ana, 2)).rejects.toThrow('hint_out_of_order');
+    const first = await hint(ana, 1);
+    expect(await hint(ana, 1)).toBe(first);
+    await expect(hint(leo, 2)).rejects.toThrow('hint_out_of_order');
+    await hint(ana, 2);
+    await hint(ana, 3);
+    await expect(hint(ana, 4)).rejects.toThrow('hint_not_found');
+    expect([(await profile(ana)).candles, (await profile(leo)).candles]).toEqual([6, 10]);
+    await expect(hint(eva, 1)).rejects.toThrow('not_a_player');
+    const mine = (user) => queryAs(db, user, `select slot, used from public.game_hints where game_id = '${id}' and used > 0`);
+    expect(await mine(ana)).toEqual([{ slot: 1, used: 3 }]);
+    expect(await mine(leo)).toEqual([]);
+    await db.query('update public.profiles set candles = 0 where id = $1', [leo]);
+    await expect(hint(leo, 1)).rejects.toThrow('not_enough_candles');
   });
 });
 

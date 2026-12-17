@@ -15,6 +15,9 @@ describe('db', () => {
     ['ranking', [], '/rest/v1/ranking?select=*&order=position.asc,username.asc&limit=20'],
     ['usernames', [['a', 'b']], '/rest/v1/profiles?select=id,username&id=in.(a,b)'],
     ['waitingGames', [], '/rest/v1/waiting_games?select=*&order=created_at.desc&limit=30'],
+    ['gamePuzzles', ['g'], '/rest/v1/game_puzzles?select=slot,title,type,kind,difficulty,statement,options,config&game_id=eq.g'],
+    ['gamePuzzles', ['g', 0], '/rest/v1/game_puzzles?select=slot,title,type,kind,difficulty,statement,options,config&game_id=eq.g&slot=eq.0'],
+    ['duelHints', ['g'], '/rest/v1/game_hints?select=slot,used&game_id=eq.g'],
     ['progress', ['u'], '/rest/v1/solo_progress?select=*&user_id=eq.u'],
   ])('%s devuelve la lista', async (method, args, url) => {
     const http = fakeHttp([{ id: 1 }]);
@@ -72,6 +75,7 @@ describe('rpc', () => {
     ['sendEmote', ['g', 2], 'send_emote', { p_game_id: 'g', p_emote: 2 }],
     ['submitSoloAnswer', [1, '11'], 'submit_solo_answer', { p_puzzle_id: 1, p_answer: '11', p_hints_used: 0 }],
     ['submitSoloAnswer', [1, '11', 2], 'submit_solo_answer', { p_puzzle_id: 1, p_answer: '11', p_hints_used: 2 }],
+    ['useDuelHint', ['g', 5, 1], 'use_duel_hint', { p_game_id: 'g', p_slot: 5, p_n: 1 }],
     ['useHint', [1, 2], 'use_hint', { p_puzzle_id: 1, p_n: 2 }],
   ])('%s(%j)', async (method, args, fn, body) => {
     const http = fakeHttp('resultado');

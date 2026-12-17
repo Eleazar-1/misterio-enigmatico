@@ -30,6 +30,7 @@ body {
   background: var(--grain), radial-gradient(ellipse at 50% 30%, #dcc490, #b4935c 70%, #7d5d38);
   background-attachment: fixed;
 }
+#app { overflow-x: clip; } /* la animación de pasar página no debe crear scroll */
 h1, h2, h3, h4, p { margin: 0; }
 h1, h2 { font-family: var(--title); font-weight: 400; line-height: 1.1; text-wrap: balance; }
 h1 { font-size: 2rem; }

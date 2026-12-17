@@ -68,7 +68,9 @@ flowchart LR
 | Tabla | Para qué sirve |
 |---|---|
 | `profiles` | Nombre, puntos, velas y enigmas resueltos. Se crea con un trigger al registrarse. |
-| `puzzles` | Enunciado, opciones, configuración, pistas y explicación de los 50 enigmas. |
+| `puzzles` | Enunciado, opciones, configuración, pistas y explicación de los 50 enigmas del modo de un jugador. |
+| `game_puzzles` | Enigmas generados para cada duelo, con su solución. Los jugadores solo ven el enunciado, y cuando la partida ya ha empezado. |
+| `game_hints` | Pistas compradas por cada jugador en un duelo. |
 | `puzzle_solutions` | Respuestas válidas. Nadie puede leerla desde la API. |
 | `solo_progress` | Progreso de cada jugador en solitario. |
 | **`games`** | **Una fila por partida, con el tablero entero.** |
@@ -85,7 +87,7 @@ El tablero es una matriz **aplanada**: la casilla `(fila, col)` está en el índ
 owners  smallint[]       1   1   0   0     2     dueño: 0 libre, 1 anfitrión, 2 invitado
 vals    smallint[]       0  30  20  40     0     número de la casilla
 merged  smallint[]       0   0   0   0     0     0, o n si pertenece al bloque 2×2 que empieza en n-1
-puzzle_ids smallint[]   12   4  31   7    22     enigma escondido
+puzzle_ids smallint[]    0   1   2   3    24     enigma escondido (slot en game_puzzles)
 locks_host / locks_guest bigint[]                bloqueo tras fallar (epoch en ms)
 version int                                      sube 1 con cada cambio del tablero
 ```
@@ -133,7 +135,7 @@ Al recargar la página o recuperar la conexión también se pide el estado compl
 - Una partida en curso solo la ven sus dos jugadores, y su canal es privado. Los clientes solo pueden anunciar presencia en él, así que no pueden falsificar un diff.
 - Ganar por abandono exige que el servidor lleve 30 s sin recibir latidos del rival.
 
-**Límite conocido:** en los enigmas interactivos el cliente envía el estado final y el servidor lo compara con los válidos, pero no revisa cada movimiento. Alguien con conocimientos técnicos podría enviar ese estado sin jugar. Además, las soluciones están en `005_seed_solutions.sql`: si el repositorio es público, se pueden leer ahí.
+**Límite conocido:** en los enigmas interactivos el cliente envía el estado final y el servidor lo compara con los válidos, pero no revisa cada movimiento. Alguien con conocimientos técnicos podría enviar ese estado sin jugar. Además, las soluciones de los 50 enigmas del modo de un jugador están en `005_seed_solutions.sql`: si el repositorio es público, se pueden leer ahí. Las del duelo no, porque se generan en cada partida.
 
 ### Funciones
 
@@ -143,7 +145,7 @@ Al recargar la página o recuperar la conexión también se pide el estado compl
 | `submit_answer` | La jugada: comprueba, conquista, fusiona, puntúa y emite el diff. |
 | `finish_if_expired` | Cierra la partida al acabar el tiempo. Es idempotente: pueden llamarla los dos. |
 | `ping_game`, `claim_abandonment` | Latido y victoria por abandono del rival. |
-| `submit_solo_answer`, `use_hint` | Modo solitario y compra de pistas. |
+| `submit_solo_answer`, `use_hint`, `use_duel_hint` | Modo solitario y compra de pistas. |
 | `send_emote`, `server_time` | Frases rápidas y hora del servidor, para corregir el reloj del móvil. |
 
 ## 3. Reglas del juego
@@ -156,8 +158,19 @@ Al recargar la página o recuperar la conexión también se pide el estado compl
 - **Acertar** conquista la casilla. **Fallar** la bloquea 15 segundos, solo para quien falla.
 - **Fusión:** cuatro casillas propias en cuadrado se fusionan, valen el doble y ya no se pueden robar. Cada casilla se fusiona una sola vez; si hay varios bloques posibles, se elige el de mayor valor.
 - **Robo:** para quitar una casilla rival hay que resolver su enigma y otro extra. Las casas iniciales no se pueden robar.
+- **Enigmas nuevos en cada partida:** no son los 50 del modo de un jugador (ver abajo).
 - **Final:** tablero lleno o tiempo agotado. Gana quien suma más puntos y, si hay empate, quien tiene más casillas.
 - **Ranking:** victoria +30, empate +20, derrota +10, abandono 0.
+
+#### Cómo se generan los enigmas
+
+Al crear la sala, el servidor (`006_duel_generator.sql`) rellena **21 plantillas** con datos al azar y calcula la solución: series, campanadas, trenes, edades, velocidades, caminos, monedas, mensajes cifrados, códigos con pistas, testigos que mienten, calendarios… Cada plantilla sale al menos una vez por tablero, ningún enigma se repite dentro de una partida y los extra de los robos se crean en el momento.
+
+- En los **códigos** se añaden pistas hasta que solo queda una solución posible de las 720.
+- En los **testigos** se comprueban las 8 combinaciones y solo se acepta si hay una sin contradicciones.
+- Las farolas y el mapa deslizante se mezclan en el navegador, de forma distinta cada vez.
+
+Entre partidas puede coincidir algún enigma suelto, porque algunas plantillas tienen pocas variantes (por ejemplo, 8 números de invitados).
 
 ### El Cuaderno de Casos (1 jugador)
 
@@ -185,6 +198,7 @@ npm run test:coverage   # con cobertura; falla si baja del 100 %
 - **Comunicación** (`tests/api`): `fetch` se sustituye por `vi.fn` y `WebSocket` por una clase falsa que guarda lo enviado y simula al servidor. Con `vi.useFakeTimers` se prueban latidos, caducidades y reconexiones.
 - **SQL** (`tests/sql`): las migraciones reales se ejecutan en [PGlite](https://pglite.dev), un Postgres compilado a WebAssembly. Se juegan partidas enteras y se comprueba que los permisos bloquean lo que deben.
 - **Enigmas** (`tests/puzzles`): cálculo o fuerza bruta de las soluciones. Por ejemplo, se prueban los códigos del 000 al 999 para confirmar que el único válido es 938.
+- **Generador** (`tests/sql/generator.test.js`): se crean 60 enigmas de cada plantilla, 1260 en total, y un resolutor aparte (`scripts/local/duelSolver.js`) los resuelve leyendo solo el enunciado. Su respuesta tiene que coincidir con la del servidor.
 
 **JavaScript y SQL comparten casos.** Las reglas existen en los dos lenguajes, y los JSON de `tests/fixtures` se ejecutan contra ambos: si una versión cambia y la otra no, falla un test.
 
@@ -224,7 +238,7 @@ VITE_SUPABASE_ANON_KEY=local
 ### Opción B: con un proyecto de Supabase
 
 1. Crea un proyecto en [supabase.com](https://supabase.com).
-2. Aplica las migraciones. En **SQL Editor**, pega y ejecuta en orden los cinco archivos de `supabase/migrations`. Con la CLI: `npx supabase init`, `npx supabase link --project-ref <ref>` y `npx supabase db push`.
+2. Aplica las migraciones. En **SQL Editor**, pega y ejecuta en orden los seis archivos de `supabase/migrations`. Con la CLI: `npx supabase init`, `npx supabase link --project-ref <ref>` y `npx supabase db push`.
 3. En **Authentication**, desactiva **Confirm email**. Con el correo integrado, Supabase solo envía 2 mensajes por hora.
 4. En **Authentication → Rate Limits**, sube el límite de registros e inicios de sesión. Por defecto son 30 cada 5 minutos **por IP**, y toda una clase comparte la misma.
 5. Copia la URL y la clave `anon` del proyecto en `.env`. No uses nunca la clave `service_role`.
@@ -270,6 +284,6 @@ Cada conquista se envía a los dos jugadores.
 
 Todos los textos de ambientación, personajes, ilustraciones SVG, efectos de sonido (WebAudio) y la música `villabruma.mp3` (compuesta en `scripts/build-music.js`) son propios.
 
-La música suena en bucle y se quita con el botón de la nota o desde el perfil. Para usar otra pieza solo en tu ordenador, guárdala como `public/musica/local.m4a`: Git la ignora y no se publica. Los enigmas se basan en problemas clásicos de lógica, redactados para este juego.
+La música suena en bucle y se quita con el botón de la nota o desde el perfil. Para usar otra pieza solo en tu ordenador, guárdala como `public/musica/local.m4a`: Git la ignora y no se publica. Los 50 enigmas se basan en problemas clásicos de lógica, redactados para este juego.
 
 Tipografías de Google Fonts, con licencia [SIL OFL 1.1](https://openfontlicense.org): IM Fell English SC, EB Garamond y Old Standard TT.

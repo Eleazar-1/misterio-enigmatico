@@ -12,6 +12,7 @@ export function buildQuery(params) {
 
 // "hints" y "explanation" no tienen permiso de lectura: hay que enumerar las columnas.
 const PUZZLE_COLUMNS = 'id,chapter,title,type,kind,difficulty,points,statement,options,config';
+const DUEL_COLUMNS = 'slot,title,type,kind,difficulty,statement,options,config';
 
 export function createDb(http) {
   const select = (table, params) => http.request(`/rest/v1/${table}${buildQuery(params)}`);
@@ -49,6 +50,17 @@ export function createDb(http) {
         cell: `eq.${cell}`,
         done: 'is.false',
       }))?.puzzle_id ?? null,
+
+    /** Enigmas generados de un duelo (o solo el del `slot` indicado). Solo si ha empezado. */
+    gamePuzzles: (gameId, slot) =>
+      select('game_puzzles', {
+        select: DUEL_COLUMNS,
+        game_id: `eq.${gameId}`,
+        slot: slot === undefined ? undefined : `eq.${slot}`,
+      }),
+
+    /** Pistas que ya ha comprado el usuario en este duelo. */
+    duelHints: (gameId) => select('game_hints', { select: 'slot,used', game_id: `eq.${gameId}` }),
 
     puzzles: () => select('puzzles', { select: PUZZLE_COLUMNS, order: 'id.asc' }),
     progress: (userId) => select('solo_progress', { select: '*', user_id: `eq.${userId}` }),

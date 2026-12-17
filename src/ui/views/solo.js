@@ -53,6 +53,8 @@ export async function soloPuzzleView({ id }) {
 
   const panel = createPuzzlePanel({
     puzzle,
+    label: `Enigma ${String(puzzleId).padStart(3, '0')}`,
+    getHint: (n) => rpc.useHint(puzzleId, n),
     value: `${puzzle.points} puntos`,
     hintsUsed: row?.hints_used ?? 0,
     notice: row?.solved ? 'Ya lo resolviste: puedes repetirlo, pero no da más puntos.' : '',

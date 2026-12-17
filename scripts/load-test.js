@@ -8,7 +8,7 @@
  * Toma la URL y la clave de .env o de las variables de entorno. Crea usuarios de prueba:
  * úsalo contra el emulador local o un proyecto de pruebas, no contra producción.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { createHttp } from '../src/api/http.js';
 import { createAuth } from '../src/api/auth.js';
 import { createDb } from '../src/api/db.js';
@@ -16,6 +16,7 @@ import { createRpc } from '../src/api/rpc.js';
 import { createRealtime } from '../src/api/realtime.js';
 import { applyDiff, boardFromRow, rivalOf } from '../src/logic/board.js';
 import { attackableCells } from '../src/logic/rules.js';
+import { solveDuelPuzzle } from './local/duelSolver.js';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 const url = process.env.VITE_SUPABASE_URL;
@@ -29,10 +30,6 @@ const MOVES = Number(process.argv[3] ?? 15);
 const run = Date.now().toString(36);
 // Supabase rechaza dominios de ejemplo en el registro: contra un proyecto real, indica uno tuyo.
 const DOMAIN = process.env.LOAD_TEST_EMAIL_DOMAIN ?? 'example.com';
-
-// Las respuestas salen de la migración: el robot necesita acertar para conquistar.
-const answers = new Map([...readFileSync(new URL('../supabase/migrations/005_seed_solutions.sql', import.meta.url), 'utf8')
-  .matchAll(/^ {2}\((\d+), '(.*)'\)/gm)].map(([, id, text]) => [Number(id), text.split('|')[0]]));
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const submitTimes = [];
@@ -70,6 +67,7 @@ async function playGame(n) {
   await players[1].rpc.startGame(id);
 
   let board = boardFromRow(await players[1].db.game(id));
+  const answers = new Map((await players[1].db.gamePuzzles(id)).map((p) => [p.slot, solveDuelPuzzle(p)]));
   let player = 1;
   for (let move = 0; move < MOVES; move += 1, player = rivalOf(player)) {
     const cell = attackableCells(board, player).find((c) => board.owners[c] === 0);
@@ -79,7 +77,7 @@ async function playGame(n) {
       waiting.set(board.version + 1, () => resolve(performance.now() - started));
       setTimeout(resolve, 10_000, null);
     });
-    const { diff } = await players[player].rpc.submitAnswer(id, cell, answers.get(board.puzzleIds[cell]));
+    const { diff } = await players[player].rpc.submitAnswer(id, cell, answers.get(cell));
     submitTimes.push(performance.now() - started);
     const latency = await arrival;
     if (latency === null) errors += 1;

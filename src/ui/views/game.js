@@ -5,7 +5,7 @@
  * canal se (re)une, y entre medias solo aplica diffs. Recargar la página es seguro: no hay
  * nada en memoria que no se pueda volver a pedir.
  */
-import { auth, db, loadPuzzles, realtime, refreshProfile, rpc } from '../../services.js';
+import { auth, db, realtime, refreshProfile, rpc } from '../../services.js';
 import { applyDiff, blockCells, boardFromRow, diffBoards, FREE, rivalOf } from '../../logic/board.js';
 import { attackableCells, checkAttack, GRACE_MS } from '../../logic/rules.js';
 import { duelPoints, scoreOf } from '../../logic/scoring.js';
@@ -24,9 +24,9 @@ const HELP = 'Pulsa una casilla iluminada para abrir su enigma.';
 
 export async function gameView({ id: gameId }) {
   const sentAt = Date.now();
-  const [serverNow, firstRow, puzzles, progress] = await Promise.all([
+  const [serverNow, firstRow, puzzleRows, hintRows] = await Promise.all([
     rpc.serverTime().then((time) => ({ time, receivedAt: Date.now() })),
-    db.game(gameId), loadPuzzles(), db.progress(auth.user.id), refreshProfile(),
+    db.game(gameId), db.gamePuzzles(gameId), db.duelHints(gameId), refreshProfile(),
   ]);
   if (!firstRow || ![firstRow.host_id, firstRow.guest_id].includes(auth.user.id)) {
     toast(MOVE_REASONS.finished);
@@ -44,7 +44,9 @@ export async function gameView({ id: gameId }) {
   const rival = rivalOf(me);
   const names = Object.fromEntries((await db.usernames([firstRow.host_id, firstRow.guest_id]))
     .map((row) => [row.id === firstRow.host_id ? 1 : 2, row.username]));
-  const hintsUsed = new Map(progress.map((row) => [row.puzzle_id, row.hints_used]));
+  // Se piden todos al entrar: así, abrir una casilla es instantáneo.
+  const puzzles = new Map(puzzleRows.map((puzzle) => [puzzle.slot, puzzle]));
+  const hintsUsed = new Map(hintRows.map((hint) => [hint.slot, hint.used]));
   const allowAnswer = createThrottle(1000);
 
   let row = firstRow;
@@ -231,6 +233,8 @@ export async function gameView({ id: gameId }) {
     try {
       const extra = check.steal ? await db.pendingSteal(gameId, me, idx) : null;
       if (open !== current || destroyed) return;
+      await loadExtra(extra);
+      if (open !== current || destroyed) return;
       showPuzzle(current, extra ?? board.puzzleIds[idx], extra !== null);
     } catch (error) {
       open = null;
@@ -238,11 +242,19 @@ export async function gameView({ id: gameId }) {
     }
   }
 
+  /** Los enigmas extra se generan durante el robo: no estaban en la carga inicial. */
+  async function loadExtra(slot) {
+    if (slot === null || puzzles.has(slot)) return;
+    for (const puzzle of await db.gamePuzzles(gameId, slot)) puzzles.set(slot, puzzle);
+  }
+
   function showPuzzle(current, puzzleId, isExtra) {
     const puzzle = puzzles.get(puzzleId);
     const close = h('button', { class: 'btn small close', onclick: () => current.dialog.close() }, 'Volver al mapa');
     const panel = createPuzzlePanel({
       puzzle,
+      label: isExtra ? 'Enigma extra' : 'Enigma del duelo',
+      getHint: (n) => rpc.useDuelHint(gameId, puzzleId, n),
       value: `Vale ${board.vals[current.cell]}`,
       hintsUsed: hintsUsed.get(puzzleId) ?? 0,
       onHintBought: (n) => hintsUsed.set(puzzleId, n),
@@ -293,6 +305,7 @@ export async function gameView({ id: gameId }) {
       };
     }
     if (result.extra_puzzle_id) {
+      await loadExtra(result.extra_puzzle_id);
       const next = h('button', { class: 'btn primary', onclick: () => showPuzzle(current, result.extra_puzzle_id, true) }, 'Resolver el enigma extra');
       return { kind: 'success', title: 'Primer cerrojo abierto', text: result.explanation, actions: [next] };
     }

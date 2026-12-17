@@ -1,5 +1,5 @@
 /** Sala de espera (#/sala/CODIGO). Abrir el enlace ya une a la sala: join_game es idempotente. */
-import { auth, db, loadPuzzles, realtime, refreshProfile, rpc } from '../../services.js';
+import { auth, db, realtime, refreshProfile, rpc } from '../../services.js';
 import { inviteUrl, normalizeRoomCode } from '../../logic/roomCode.js';
 import { navigate } from '../../router.js';
 import { PLAYER_COLORS, seal } from '../assets/art.js';
@@ -25,7 +25,6 @@ export async function roomView({ codigo }) {
     return { el: h('main', {}) };
   }
   refreshProfile();
-  loadPuzzles(); // para que la partida empiece sin esperas
 
   const me = game.host_id === auth.user.id ? 1 : 2;
   const link = inviteUrl(location.origin, code);
