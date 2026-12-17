@@ -3,7 +3,7 @@
 Juego web multijugador de enigmas de lógica. En **Duelo de Ingenio**, dos detectives conquistan a la vez un mapa de 5×5 casillas con números: cada casilla esconde un enigma y se la queda quien lo resuelva primero. En **El Cuaderno de Casos** se juega en solitario con 50 enigmas repartidos en 5 capítulos.
 
 - **Juego:** _pendiente de desplegar (añadir aquí la URL de Vercel)_
-- **Repositorio:** _pendiente (añadir aquí la URL de GitHub)_
+- **Repositorio:** <https://github.com/Eleazar-1/misterio-enigmatico>
 
 | Portada | Duelo en el móvil | Enigma |
 |---|---|---|
