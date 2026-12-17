@@ -2,11 +2,19 @@
 import { cloneBoard, blockCells, FREE, isAdjacent, isBase, isFull } from './board.js';
 import { findMerge } from './scoring.js';
 
-/** Minutos que se pueden elegir al crear una sala (el servidor admite de 2 a 20). */
-export const GAME_MINUTES = [3, 6, 10, 15, 20];
+/** Duración del duelo, en minutos. El servidor comprueba los mismos límites. */
+export const MIN_MINUTES = 1;
+export const MAX_MINUTES = 20;
 export const DEFAULT_MINUTES = 6;
 export const LOCK_MS = 15 * 1000;
 export const GRACE_MS = 30 * 1000;
+
+/** Convierte lo que se haya escrito en una duración válida. */
+export function clampMinutes(value) {
+  const minutes = Math.round(Number(value));
+  if (String(value).trim() === '' || !Number.isFinite(minutes)) return DEFAULT_MINUTES;
+  return Math.min(MAX_MINUTES, Math.max(MIN_MINUTES, minutes));
+}
 
 /**
  * ¿Puede `player` atacar la casilla `idx`?

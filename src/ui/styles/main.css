@@ -101,7 +101,6 @@ input:not([type='radio'], [type='checkbox']) {
   width: 100%; min-height: 46px; padding: 0.4rem 0.7rem; font: 1.15rem var(--text); color: var(--ink);
   background: #fffaf0; border: 1px solid #94713f; border-bottom-width: 3px; border-radius: 2px;
 }
-select { min-height: 44px; padding: 0.3rem 0.6rem; font: 1.1rem var(--text); color: var(--ink); background: #fffaf0; border: 1px solid #94713f; border-radius: 2px; }
 input::placeholder { color: #8a6f4d; }
 .field { display: grid; gap: 0.25rem; text-align: left; }
 .check { display: flex; gap: 0.6rem; align-items: center; min-height: 44px; }
@@ -139,6 +138,12 @@ input[type='radio'], input[type='checkbox'] { width: 1.25rem; height: 1.25rem; a
 .poster-art { position: absolute; top: 0.8rem; right: 0.6rem; width: 92px; }
 .code-form { display: flex; gap: 0.6rem; margin-top: 0.25rem; max-width: 340px; }
 .code-form input { text-transform: uppercase; letter-spacing: 0.15em; font-family: var(--number); }
+.minutes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.stepper { display: flex; gap: 0.5rem; }
+.stepper .btn { width: 46px; padding: 0; font-size: 1.5rem; line-height: 1; }
+.stepper .btn:first-child { border-radius: 12px 4px 4px 12px; }
+.stepper input { width: 4.2rem; text-align: center; font: 1.35rem var(--number); appearance: textfield; }
+.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .waiting li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px dashed #b4935c; }
 .waiting li > span { min-width: 0; overflow-wrap: anywhere; }
 

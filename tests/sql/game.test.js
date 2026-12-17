@@ -77,7 +77,9 @@ describe('salas', () => {
     };
     expect(await minutesOf({})).toBe(6);
     expect(await minutesOf({ p_is_public: false, p_minutes: 15 })).toBe(15);
-    for (const bad of [1, 21, null]) {
+    expect(await minutesOf({ p_minutes: 1 })).toBe(1);
+    expect(await minutesOf({ p_minutes: 20 })).toBe(20);
+    for (const bad of [0, 21, null]) {
       await expect(call(ana, 'create_game', { p_minutes: bad })).rejects.toThrow('invalid_minutes');
     }
   });

@@ -1,6 +1,6 @@
 /** Página principal: modos de juego, ranking y salas en espera en tiempo real. */
 import { auth, db, realtime, refreshProfile, rpc } from '../../services.js';
-import { DEFAULT_MINUTES, GAME_MINUTES } from '../../logic/rules.js';
+import { clampMinutes, DEFAULT_MINUTES, MAX_MINUTES, MIN_MINUTES } from '../../logic/rules.js';
 import { isValidRoomCode, normalizeRoomCode } from '../../logic/roomCode.js';
 import { navigate } from '../../router.js';
 import { CHARACTERS } from '../assets/art.js';
@@ -8,6 +8,34 @@ import { action, page, rankingTable, toast } from '../components/common.js';
 import { art, h } from '../dom.js';
 
 const POLL_MS = 20_000;
+
+/** Duración del duelo: se escribe o se cambia con los botones − y +. */
+function minutesField() {
+  const input = h('input', {
+    id: 'minutes', type: 'number', inputmode: 'numeric', min: String(MIN_MINUTES), max: String(MAX_MINUTES), step: '1',
+    value: String(DEFAULT_MINUTES), onchange: () => set(input.value), onfocus: () => input.select(),
+  });
+  const button = (label, text, delta) => h('button', {
+    type: 'button', class: 'btn', 'aria-label': label, onclick: () => set(clampMinutes(input.value) + delta),
+  }, text);
+  const less = button('Un minuto menos', '−', -1);
+  const more = button('Un minuto más', '+', 1);
+
+  function set(value) {
+    const minutes = clampMinutes(value);
+    input.value = String(minutes);
+    less.disabled = minutes === MIN_MINUTES;
+    more.disabled = minutes === MAX_MINUTES;
+    return minutes;
+  }
+
+  return {
+    el: h('div', { class: 'minutes' },
+      h('label', { for: 'minutes' }, 'Duración (minutos)'),
+      h('div', { class: 'stepper' }, less, input, more)),
+    read: () => set(input.value),
+  };
+}
 
 export async function homeView() {
   const me = auth.user.id;
@@ -60,10 +88,9 @@ export async function homeView() {
   });
   const poll = setInterval(loadWaiting, POLL_MS); // retira las salas cuyo anfitrión se fue
 
-  const minutes = h('select', { id: 'minutes' }, GAME_MINUTES.map((n) =>
-    h('option', { value: String(n), selected: n === DEFAULT_MINUTES }, `${n} minutos`)));
+  const minutes = minutesField();
   const create = (isPublic) => action(async () => {
-    const { code } = await rpc.createGame(isPublic, Number(minutes.value));
+    const { code } = await rpc.createGame(isPublic, minutes.read());
     navigate(`/sala/${code}`);
   });
   const codeForm = h('form', { class: 'code-form' },
@@ -90,7 +117,7 @@ export async function homeView() {
         h('p', { class: 'eyebrow' }, '2 jugadores'),
         h('h2', {}, 'Duelo de Ingenio'),
         h('p', {}, 'Conquista el mapa casilla a casilla, resolviendo antes que tu rival.'),
-        h('div', { class: 'row' }, h('label', { for: 'minutes' }, 'Duración'), minutes),
+        minutes.el,
         h('div', { class: 'row' },
           h('button', { class: 'btn primary', onclick: create(true) }, 'Sala pública'),
           h('button', { class: 'btn', onclick: create(false) }, 'Sala privada')),

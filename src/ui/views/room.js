@@ -108,7 +108,7 @@ export async function roomView({ codigo }) {
   const heartbeat = setInterval(ping, 15_000);
 
   return page(h('section', { class: 'paper framed center stack' },
-    h('p', { class: 'eyebrow' }, `${game.is_public ? 'Sala pública' : 'Sala privada'} · ${game.minutes} minutos`),
+    h('p', { class: 'eyebrow' }, `${game.is_public ? 'Sala pública' : 'Sala privada'} · ${game.minutes} ${game.minutes === 1 ? 'minuto' : 'minutos'}`),
     h('h1', {}, 'Sala de espera'),
     h('p', { class: 'room-code', 'aria-label': `Código ${[...code].join(' ')}` }, code),
     h('div', { class: 'row' },

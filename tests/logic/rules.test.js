@@ -82,3 +82,10 @@ it('la partida termina por tiempo o con el tablero lleno', () => {
   board.owners.fill(1);
   expect(R.isGameOver(board, 0, 1000)).toBe(true);
 });
+
+describe('clampMinutes', () => {
+  it.each([
+    ['1', 1], ['20', 20], [7, 7], ['0', 1], ['-3', 1], ['99', 20], ['2.6', 3],
+    ['', R.DEFAULT_MINUTES], ['abc', R.DEFAULT_MINUTES],
+  ])('%j → %i', (value, minutes) => expect(R.clampMinutes(value)).toBe(minutes));
+});

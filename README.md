@@ -152,7 +152,7 @@ Al recargar la página o recuperar la conexión también se pide el estado compl
 
 ### Duelo de Ingenio (2 jugadores)
 
-- Tablero 5×5. Cada jugador empieza en una esquina y los dos juegan **a la vez** durante los minutos que elija quien crea la sala: 3, 6 (por defecto), 10, 15 o 20.
+- Tablero 5×5. Cada jugador empieza en una esquina y los dos juegan **a la vez** durante los minutos que elija quien crea la sala, de 1 a 20 (6 por defecto).
 - Solo se pueden atacar casillas que toquen en horizontal o vertical el territorio propio.
 - **Valor** de una casilla: dificultad × 10, más 10 en el anillo interior y más 30 en el centro (de 10 a 80).
 - **Acertar** conquista la casilla. **Fallar** la bloquea 15 segundos, solo para quien falla.
@@ -238,7 +238,7 @@ VITE_SUPABASE_ANON_KEY=local
 ### Opción B: con un proyecto de Supabase
 
 1. Crea un proyecto en [supabase.com](https://supabase.com).
-2. Aplica las migraciones. En **SQL Editor**, pega y ejecuta en orden los siete archivos de `supabase/migrations`. Con la CLI: `npx supabase init`, `npx supabase link --project-ref <ref>` y `npx supabase db push`.
+2. Aplica las migraciones. En **SQL Editor**, pega y ejecuta en orden todos los archivos de `supabase/migrations`. Con la CLI: `npx supabase init`, `npx supabase link --project-ref <ref>` y `npx supabase db push`.
 3. En **Authentication**, desactiva **Confirm email**. Con el correo integrado, Supabase solo envía 2 mensajes por hora.
 4. En **Authentication → Rate Limits**, sube el límite de registros e inicios de sesión. Por defecto son 30 cada 5 minutos **por IP**, y toda una clase comparte la misma.
 5. Copia en `.env` la URL y la clave pública del proyecto: `publishable` (`sb_publishable_…`) o, en proyectos antiguos, `anon`. No uses nunca una clave `secret` ni `service_role`.
