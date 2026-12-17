@@ -4,11 +4,26 @@ import { PGlite } from '@electric-sql/pglite';
 
 const migrations = new URL('../../supabase/migrations/', import.meta.url);
 
-export async function createLocalDb() {
-  const db = new PGlite();
-  await db.exec(readFileSync(new URL('supabase-stubs.sql', import.meta.url), 'utf8'));
+/**
+ * Sin `dataDir` la base de datos vive en memoria (tests). Con él se guarda en esa carpeta,
+ * y en cada arranque solo se aplican las migraciones nuevas, sin tocar los datos.
+ */
+export async function createLocalDb(dataDir) {
+  const db = new PGlite(dataDir);
+  const { rows } = await db.query(`select to_regclass('local.migrations') is not null as ready`);
+  if (!rows[0].ready) {
+    await db.transaction(async (tx) => {
+      await tx.exec(readFileSync(new URL('supabase-stubs.sql', import.meta.url), 'utf8'));
+      await tx.exec('create schema local; create table local.migrations (name text primary key);');
+    });
+  }
+  const applied = new Set((await db.query('select name from local.migrations')).rows.map((row) => row.name));
   for (const file of readdirSync(migrations).sort()) {
-    await db.exec(readFileSync(new URL(file, migrations), 'utf8'));
+    if (applied.has(file)) continue;
+    await db.transaction(async (tx) => {
+      await tx.exec(readFileSync(new URL(file, migrations), 'utf8'));
+      await tx.query('insert into local.migrations values ($1)', [file]);
+    });
   }
   return db;
 }

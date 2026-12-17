@@ -4,20 +4,49 @@
  *   npm run supabase:local      (y en .env: VITE_SUPABASE_URL=http://localhost:54321)
  *
  * Ejecuta las migraciones reales sobre Postgres en WASM (PGlite) e imita la parte de
- * Auth, PostgREST y Realtime que usa el juego. Los datos viven en memoria.
+ * Auth, PostgREST y Realtime que usa el juego. Usuarios, sesiones y partidas se guardan en
+ * la carpeta .supabase-local (Git la ignora).
+ *
+ *   npm run supabase:local -- --reset     borra los datos y empieza de cero
+ *   npm run supabase:local -- --memory    no guarda nada (para pruebas)
+ *
  * Es una herramienta de desarrollo: no forma parte de lo que se despliega.
  */
 import { createHash, randomUUID } from 'node:crypto';
+import { mkdirSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import { createLocalDb, createUser, queryAs } from './local/db.js';
 
 const PORT = Number(process.env.PORT ?? 54321);
 const TOKEN_SECONDS = 3600;
 
-const db = await createLocalDb();
+// Dos procesos no pueden abrir la misma carpeta: se comprueba antes que el puerto está libre.
+await new Promise((resolve) => {
+  const probe = createServer();
+  probe.once('error', () => {
+    console.error(`El puerto ${PORT} está ocupado: probablemente el emulador ya está en marcha.`);
+    process.exit(1);
+  });
+  probe.listen(PORT, () => probe.close(resolve));
+});
+
+const inMemory = process.argv.includes('--memory');
+const dataDir = fileURLToPath(new URL(`../.supabase-local/${PORT}`, import.meta.url));
+if (!inMemory && process.argv.includes('--reset')) rmSync(dataDir, { recursive: true, force: true });
+if (!inMemory) mkdirSync(dataDir, { recursive: true });
+const db = await createLocalDb(inMemory ? undefined : dataDir);
+
+// Las sesiones también se guardan, para no tener que volver a entrar al reiniciar.
+await db.exec(`create table if not exists local.sessions (
+  refresh_token text primary key, access_token text not null, user_id uuid not null, email text not null)`);
 const accessTokens = new Map(); // token → id de usuario
 const refreshTokens = new Map();
+for (const row of (await db.query('select * from local.sessions')).rows) {
+  accessTokens.set(row.access_token, row.user_id);
+  refreshTokens.set(row.refresh_token, { id: row.user_id, email: row.email });
+}
 
 class HttpError extends Error {
   constructor(status, code) {
@@ -30,10 +59,12 @@ class HttpError extends Error {
 
 const hash = (password) => createHash('sha256').update(String(password)).digest('hex');
 
-function issue(user) {
+async function issue(user) {
   const session = { access_token: randomUUID(), refresh_token: randomUUID(), expires_in: TOKEN_SECONDS, user };
   accessTokens.set(session.access_token, user.id);
   refreshTokens.set(session.refresh_token, user);
+  await db.query('insert into local.sessions values ($1, $2, $3, $4)',
+    [session.refresh_token, session.access_token, user.id, user.email]);
   return session;
 }
 
@@ -55,6 +86,7 @@ async function authRoute(path, params, body, userId) {
     const user = refreshTokens.get(body.refresh_token);
     if (!user) throw new HttpError(400, 'refresh_token_not_found');
     refreshTokens.delete(body.refresh_token);
+    await db.query('delete from local.sessions where refresh_token = $1', [body.refresh_token]);
     return issue(user);
   }
   if (path === 'logout') return null;
@@ -141,6 +173,7 @@ const server = createServer(async (request, response) => {
     const body = raw ? JSON.parse(raw) : null;
     const token = (request.headers.authorization ?? '').replace('Bearer ', '');
     const userId = accessTokens.get(token) ?? null;
+    if (!userId && token && token !== request.headers.apikey) throw new HttpError(401, 'JWT expired');
     const [, area, , ...rest] = url.pathname.split('/');
     const path = rest.join('/');
     const data = area === 'auth'
@@ -227,13 +260,13 @@ await db.listen('realtime', (raw) => {
 // postgres_changes de "games": como en Supabase, un cambio solo llega a quien puede ver la
 // fila (salas públicas en espera) y los DELETE llegan a todos.
 await db.exec(`
-  create function public.local_notify() returns trigger language plpgsql security definer as $$
+  create or replace function public.local_notify() returns trigger language plpgsql security definer as $$
   begin
     perform pg_notify('games', jsonb_build_object('type', tg_op, 'id', coalesce(new.id, old.id),
       'visible', tg_op = 'DELETE' or (new.status = 'waiting' and new.is_public))::text);
     return null;
   end $$;
-  create trigger local_notify after insert or update or delete on public.games
+  create or replace trigger local_notify after insert or update or delete on public.games
     for each row execute function public.local_notify();`);
 await db.listen('games', (raw) => {
   const { type, id, visible } = JSON.parse(raw);
@@ -247,4 +280,15 @@ await db.listen('games', (raw) => {
   }
 });
 
-server.listen(PORT, () => console.log(`Supabase local en http://localhost:${PORT} (clave anon: cualquiera)`));
+server.listen(PORT, () => {
+  console.log(`Supabase local en http://localhost:${PORT} (clave anon: cualquiera)`);
+  console.log(inMemory ? 'Modo memoria: los datos se perderán al cerrarlo.' : `Datos guardados en ${dataDir}`);
+});
+
+// Cierre ordenado con Ctrl+C o al apagar.
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+  process.once(signal, async () => {
+    await db.close();
+    process.exit(0);
+  });
+}

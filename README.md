@@ -221,7 +221,7 @@ cp .env.example .env
 
 ### Opción A: sin cuenta de Supabase
 
-El emulador local ejecuta las migraciones reales e imita Auth, REST y Realtime. Los datos se pierden al cerrarlo.
+El emulador local ejecuta las migraciones reales e imita Auth, REST y Realtime. Guarda usuarios, puntos y partidas en `.supabase-local`, así que siguen ahí al reiniciar. Para empezar de cero: `npm run supabase:local -- --reset`.
 
 ```bash
 npm run supabase:local   # en una terminal
@@ -258,6 +258,8 @@ Para cambiar un enigma, edita `supabase/seed/puzzles.json` y ejecuta `npm run se
 ```bash
 npm run load-test -- 10 15   # 10 partidas simultáneas, 15 jugadas en cada una
 ```
+
+Crea usuarios de prueba, así que en local conviene lanzarlo contra un emulador aparte que no guarde nada: `PORT=54322 npm run supabase:local -- --memory`, y la prueba con `VITE_SUPABASE_URL=http://localhost:54322`.
 
 El script crea jugadores con sus propios WebSockets y mide cuánto tarda la jugada y cuánto tarda el rival en verla.
 

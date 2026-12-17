@@ -12,3 +12,6 @@ supabase/.temp
 # Música con derechos de autor: solo para uso local, no se publica
 *.mp4
 public/musica/local.*
+
+# Datos del emulador local
+.supabase-local
