@@ -176,6 +176,7 @@ Entre partidas puede coincidir algún enigma suelto, porque algunas plantillas t
 
 - Cada capítulo se abre al resolver 7 de los 10 enigmas del anterior.
 - Cada fallo resta un 10 % de los puntos, hasta un mínimo del 40 %.
+- **Lápiz:** en los dos modos se puede dibujar encima de cualquier enigma, con tres tintas, goma y deshacer. El dibujo se conserva al cerrar y volver a abrir el enigma, pero no al recargar la página, y no se envía al servidor.
 - Las pistas cuestan 1, 1 y 2 velas. Acertar a la primera da 2 velas.
 - Resolver el río o la torre con el mínimo de movimientos da 10 puntos extra.
 

@@ -4,6 +4,7 @@
  *
  * @param {object} o
  * @param {object} o.puzzle
+ * @param {string} o.sketchKey       identifica el dibujo hecho encima del enigma
  * @param {string} o.label           antetítulo ("Enigma 012")
  * @param {(n: number) => Promise<string>} o.getHint  compra o relee la pista n
  * @param {string} o.value           texto del valor ("40 puntos")
@@ -21,6 +22,7 @@ import { play } from '../sound.js';
 import { figureFor } from '../puzzles/figures.js';
 import { mountInteractive } from '../puzzles/interactive.js';
 import { action, candles, portrait, toast } from './common.js';
+import { createSketch } from './sketch.js';
 
 /** Zona de respuesta según el tipo: { el, answer(), reset(), invalid } */
 function answerZone(puzzle) {
@@ -55,7 +57,7 @@ function answerZone(puzzle) {
 }
 
 export function createPuzzlePanel({
-  puzzle, label, value, getHint, hintsUsed = 0, notice = '', onSubmit, onHintBought = () => {},
+  puzzle, sketchKey, label, value, getHint, hintsUsed = 0, notice = '', onSubmit, onHintBought = () => {},
 }) {
   const zone = answerZone(puzzle);
   let used = hintsUsed;
@@ -114,13 +116,14 @@ export function createPuzzlePanel({
     if (result.kind !== 'fail') {
       form.hidden = true;
       hintBox.hidden = true;
+      sketch.close();
     }
     feedback.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }));
 
   const figure = figureFor(puzzle.config);
   const asker = puzzle.config.asker;
-  return h('article', { class: 'puzzle' },
+  const sheet = h('div', { class: 'sheet' },
     h('section', { class: 'paper scroll' },
       h('header', { class: 'puzzle-head' },
         h('div', {}, h('p', { class: 'eyebrow' }, label), h('h2', {}, puzzle.title)),
@@ -131,4 +134,6 @@ export function createPuzzlePanel({
         h('p', {}, puzzle.statement)),
       figure && art(figure, `figure figure-${puzzle.config.figure}`, 'Dibujo del enigma')),
     h('section', { class: 'paper desk' }, form, feedback, hintBox));
+  const sketch = createSketch(sketchKey, sheet);
+  return h('article', { class: 'puzzle' }, sketch.bar, sheet);
 }

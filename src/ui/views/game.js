@@ -253,6 +253,7 @@ export async function gameView({ id: gameId }) {
     const close = h('button', { class: 'btn small close', onclick: () => current.dialog.close() }, 'Volver al mapa');
     const panel = createPuzzlePanel({
       puzzle,
+      sketchKey: `${gameId}-${puzzleId}`,
       label: isExtra ? 'Enigma extra' : 'Enigma del duelo',
       getHint: (n) => rpc.useDuelHint(gameId, puzzleId, n),
       value: `Vale ${board.vals[current.cell]}`,

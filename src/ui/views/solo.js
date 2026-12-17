@@ -53,6 +53,7 @@ export async function soloPuzzleView({ id }) {
 
   const panel = createPuzzlePanel({
     puzzle,
+    sketchKey: `solo-${puzzleId}`,
     label: `Enigma ${String(puzzleId).padStart(3, '0')}`,
     getHint: (n) => rpc.useHint(puzzleId, n),
     value: `${puzzle.points} puntos`,
