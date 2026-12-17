@@ -286,6 +286,6 @@ Cada conquista se envía a los dos jugadores.
 
 Todos los textos de ambientación, personajes, ilustraciones SVG, efectos de sonido (WebAudio) y la música `villabruma.mp3` (compuesta en `scripts/build-music.js`) son propios.
 
-La música suena en bucle y se quita con el botón de la nota o desde el perfil. Para usar otra pieza solo en tu ordenador, guárdala como `public/musica/local.m4a`: Git la ignora y no se publica. Los 50 enigmas se basan en problemas clásicos de lógica, redactados para este juego.
+La música suena en bucle y se quita con el botón de la nota o desde el perfil. Para usar otra pieza solo en tu ordenador, guárdala como `public/musica/local.m4a`: solo se usa con `npm run dev`, y Git la ignora. Los 50 enigmas se basan en problemas clásicos de lógica, redactados para este juego.
 
 Tipografías de Google Fonts, con licencia [SIL OFL 1.1](https://openfontlicense.org): IM Fell English SC, EB Garamond y Old Standard TT.

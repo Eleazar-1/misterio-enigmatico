@@ -1,14 +1,15 @@
 /**
  * Música de fondo en bucle, con interruptor propio (independiente de los efectos de sonido).
  *
- * Se intenta primero public/musica/local.m4a, un archivo opcional que Git ignora (para usar
- * en tu ordenador música que no se puede publicar). Si no existe, suena la pieza original.
+ * Con `npm run dev` se intenta primero public/musica/local.m4a, un archivo opcional que Git
+ * ignora (para usar en tu ordenador música que no se puede publicar). Si no existe, y siempre
+ * en la web publicada, suena la pieza original.
  */
 import { icons } from './assets/art.js';
 import { art, h } from './dom.js';
 
 const KEY = 'misterio-musica';
-const SOURCES = ['/musica/local.m4a', '/musica/villabruma.mp3'];
+const SOURCES = [...(import.meta.env.DEV ? ['/musica/local.m4a'] : []), '/musica/villabruma.mp3'];
 const VOLUME = 0.35;
 
 let source = 0;
