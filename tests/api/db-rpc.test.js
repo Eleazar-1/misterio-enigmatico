@@ -62,7 +62,7 @@ describe('db', () => {
 describe('rpc', () => {
   it.each([
     ['serverTime', [], 'server_time', {}],
-    ['createGame', [true], 'create_game', { p_is_public: true }],
+    ['createGame', [true, 10], 'create_game', { p_is_public: true, p_minutes: 10 }],
     ['joinGame', ['ABC'], 'join_game', { p_code: 'ABC' }],
     ['setReady', ['g', true], 'set_ready', { p_game_id: 'g', p_ready: true }],
     ['startGame', ['g'], 'start_game', { p_game_id: 'g' }],

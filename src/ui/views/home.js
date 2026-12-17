@@ -1,5 +1,6 @@
 /** Página principal: modos de juego, ranking y salas en espera en tiempo real. */
 import { auth, db, realtime, refreshProfile, rpc } from '../../services.js';
+import { DEFAULT_MINUTES, GAME_MINUTES } from '../../logic/rules.js';
 import { isValidRoomCode, normalizeRoomCode } from '../../logic/roomCode.js';
 import { navigate } from '../../router.js';
 import { CHARACTERS } from '../assets/art.js';
@@ -24,7 +25,7 @@ export async function homeView() {
     waitingBox.replaceChildren(others.length === 0
       ? h('p', { class: 'empty' }, 'Nadie espera ahora mismo. Crea una sala y serás el primero.')
       : h('ul', { class: 'waiting' }, others.map((game) => h('li', {},
-        h('span', {}, h('strong', {}, game.host_name), ' busca rival'),
+        h('span', {}, h('strong', {}, game.host_name), ` busca rival · ${game.minutes} min`),
         h('button', { class: 'btn small', onclick: action(() => join(game.code).catch((error) => { loadWaiting(); throw error; })) }, 'Unirse')))));
   }
   const loadWaiting = () => db.waitingGames().then(paintWaiting).catch(() => {});
@@ -59,8 +60,10 @@ export async function homeView() {
   });
   const poll = setInterval(loadWaiting, POLL_MS); // retira las salas cuyo anfitrión se fue
 
+  const minutes = h('select', { id: 'minutes' }, GAME_MINUTES.map((n) =>
+    h('option', { value: String(n), selected: n === DEFAULT_MINUTES }, `${n} minutos`)));
   const create = (isPublic) => action(async () => {
-    const { code } = await rpc.createGame(isPublic);
+    const { code } = await rpc.createGame(isPublic, Number(minutes.value));
     navigate(`/sala/${code}`);
   });
   const codeForm = h('form', { class: 'code-form' },
@@ -86,7 +89,8 @@ export async function homeView() {
         art(CHARACTERS.bruno.svg, 'poster-art'),
         h('p', { class: 'eyebrow' }, '2 jugadores'),
         h('h2', {}, 'Duelo de Ingenio'),
-        h('p', {}, 'Conquista el mapa casilla a casilla, resolviendo antes que tu rival. Seis minutos.'),
+        h('p', {}, 'Conquista el mapa casilla a casilla, resolviendo antes que tu rival.'),
+        h('div', { class: 'row' }, h('label', { for: 'minutes' }, 'Duración'), minutes),
         h('div', { class: 'row' },
           h('button', { class: 'btn primary', onclick: create(true) }, 'Sala pública'),
           h('button', { class: 'btn', onclick: create(false) }, 'Sala privada')),

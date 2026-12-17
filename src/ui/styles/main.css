@@ -101,6 +101,7 @@ input:not([type='radio'], [type='checkbox']) {
   width: 100%; min-height: 46px; padding: 0.4rem 0.7rem; font: 1.15rem var(--text); color: var(--ink);
   background: #fffaf0; border: 1px solid #94713f; border-bottom-width: 3px; border-radius: 2px;
 }
+select { min-height: 44px; padding: 0.3rem 0.6rem; font: 1.1rem var(--text); color: var(--ink); background: #fffaf0; border: 1px solid #94713f; border-radius: 2px; }
 input::placeholder { color: #8a6f4d; }
 .field { display: grid; gap: 0.25rem; text-align: left; }
 .check { display: flex; gap: 0.6rem; align-items: center; min-height: 44px; }

@@ -5,7 +5,7 @@ export function createRpc(http) {
   return {
     serverTime: () => call('server_time'),
 
-    createGame: (isPublic) => call('create_game', { p_is_public: isPublic }),
+    createGame: (isPublic, minutes) => call('create_game', { p_is_public: isPublic, p_minutes: minutes }),
     joinGame: (code) => call('join_game', { p_code: code }),
     setReady: (gameId, ready) => call('set_ready', { p_game_id: gameId, p_ready: ready }),
     startGame: (gameId) => call('start_game', { p_game_id: gameId }),

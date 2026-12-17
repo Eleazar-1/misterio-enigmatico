@@ -12,6 +12,7 @@ const MESSAGES = {
   over_email_send_rate_limit: 'Se han enviado demasiados correos. Espera unos minutos.',
   over_request_rate_limit: 'Demasiados intentos seguidos. Espera un momento.',
   game_not_found: 'No existe ninguna sala con ese código.',
+  invalid_minutes: 'La duración tiene que estar entre 2 y 20 minutos.',
   room_full: 'Esa sala ya está completa o la partida ha empezado.',
   not_a_player: 'No participas en esta partida.',
   only_host: 'Solo el anfitrión puede empezar.',

@@ -65,6 +65,23 @@ describe('salas', () => {
     expect(Math.max(...game.vals)).toBeLessThanOrEqual(80);
   });
 
+  it('la partida dura los minutos elegidos (6 por defecto)', async () => {
+    const minutesOf = async (args) => {
+      const { id, code } = await call(ana, 'create_game', args);
+      await call(leo, 'join_game', { p_code: code });
+      await call(ana, 'set_ready', { p_game_id: id });
+      await call(leo, 'set_ready', { p_game_id: id });
+      await call(ana, 'start_game', { p_game_id: id });
+      const game = await gameRow(id);
+      return (game.ends_at - game.started_at) / 60_000;
+    };
+    expect(await minutesOf({})).toBe(6);
+    expect(await minutesOf({ p_is_public: false, p_minutes: 15 })).toBe(15);
+    for (const bad of [1, 21, null]) {
+      await expect(call(ana, 'create_game', { p_minutes: bad })).rejects.toThrow('invalid_minutes');
+    }
+  });
+
   it('un anfitrión solo tiene una sala en espera', async () => {
     const first = await call(ana, 'create_game');
     await call(ana, 'create_game');
@@ -309,6 +326,7 @@ describe('seguridad', () => {
     await denied(ana, `update public.games set winner = 1 where id = '${id}'`);
     await denied(ana, 'update public.profiles set points = 999');
     await denied(ana, `select private.finish_game('${id}')`);
+    await denied(ana, 'select private.build_game(true)');
     await denied(null, 'select public.create_game(true)');
   });
 

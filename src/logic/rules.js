@@ -2,7 +2,9 @@
 import { cloneBoard, blockCells, FREE, isAdjacent, isBase, isFull } from './board.js';
 import { findMerge } from './scoring.js';
 
-export const GAME_MS = 6 * 60 * 1000;
+/** Minutos que se pueden elegir al crear una sala (el servidor admite de 2 a 20). */
+export const GAME_MINUTES = [3, 6, 10, 15, 20];
+export const DEFAULT_MINUTES = 6;
 export const LOCK_MS = 15 * 1000;
 export const GRACE_MS = 30 * 1000;
 

@@ -57,7 +57,7 @@ const joinChannel = (player, gameId, key, onDiff) => new Promise((resolve) => {
 
 async function playGame(n) {
   const players = { 1: await createPlayer(`bot${run}a${n}`), 2: await createPlayer(`bot${run}b${n}`) };
-  const { id, code } = await players[1].rpc.createGame(false);
+  const { id, code } = await players[1].rpc.createGame(false, 20);
   await players[2].rpc.joinGame(code);
   const waiting = new Map(); // versión → función que anota la llegada al rival
   await Promise.all([1, 2].map((me) => joinChannel(players[me], id, String(me), (diff) => {
