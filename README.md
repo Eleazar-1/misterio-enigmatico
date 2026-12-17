@@ -241,7 +241,7 @@ VITE_SUPABASE_ANON_KEY=local
 2. Aplica las migraciones. En **SQL Editor**, pega y ejecuta en orden los siete archivos de `supabase/migrations`. Con la CLI: `npx supabase init`, `npx supabase link --project-ref <ref>` y `npx supabase db push`.
 3. En **Authentication**, desactiva **Confirm email**. Con el correo integrado, Supabase solo envía 2 mensajes por hora.
 4. En **Authentication → Rate Limits**, sube el límite de registros e inicios de sesión. Por defecto son 30 cada 5 minutos **por IP**, y toda una clase comparte la misma.
-5. Copia la URL y la clave `anon` del proyecto en `.env`. No uses nunca la clave `service_role`.
+5. Copia en `.env` la URL y la clave pública del proyecto: `publishable` (`sb_publishable_…`) o, en proyectos antiguos, `anon`. No uses nunca una clave `secret` ni `service_role`.
 
 Para cambiar un enigma, edita `supabase/seed/puzzles.json` y ejecuta `npm run seed:build`.
 

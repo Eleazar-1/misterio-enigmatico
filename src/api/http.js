@@ -1,6 +1,6 @@
 /**
  * Cliente HTTP mínimo para Supabase, sin SDK.
- * Añade las cabeceras `apikey` y `Authorization`, convierte los errores en ApiError y,
+ * Añade las cabeceras `apikey` y, con sesión, `Authorization`; convierte los errores en ApiError y,
  * si el token ha caducado (401), lo renueva y repite la petición una sola vez.
  */
 export class ApiError extends Error {
@@ -45,7 +45,8 @@ export function createHttp({ url, anonKey, fetchImpl = (...args) => fetch(...arg
         method,
         headers: {
           apikey: anonKey,
-          Authorization: `Bearer ${token ?? anonKey}`,
+          // Solo con sesión: las claves nuevas (sb_publishable_…) no son un JWT y darían 401 aquí.
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
           ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
           ...headers,
         },

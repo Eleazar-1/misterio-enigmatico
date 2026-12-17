@@ -11,11 +11,11 @@ const tokens = () => ({ getToken: vi.fn(async () => 'viejo'), refresh: vi.fn(asy
 afterEach(() => vi.unstubAllGlobals());
 
 describe('peticiones', () => {
-  it('GET sin sesión: usa la clave anon y no envía cuerpo', async () => {
+  it('GET sin sesión: solo la clave en apikey, sin Authorization ni cuerpo', async () => {
     const { http, fetchImpl } = make(reply([1]));
     expect(await http.request('/rest/v1/x')).toEqual([1]);
     expect(fetchImpl).toHaveBeenCalledWith(`${URL}/rest/v1/x`, {
-      method: 'GET', headers: { apikey: KEY, Authorization: `Bearer ${KEY}` }, body: undefined,
+      method: 'GET', headers: { apikey: KEY }, body: undefined,
     });
   });
 
@@ -34,7 +34,7 @@ describe('peticiones', () => {
     const { http, fetchImpl } = make(reply({}), reply({}));
     await http.raw('/x', {}, 'tok');
     await http.raw('/x');
-    expect(fetchImpl.mock.calls.map(([, o]) => o.headers.Authorization)).toEqual(['Bearer tok', `Bearer ${KEY}`]);
+    expect(fetchImpl.mock.calls.map(([, o]) => o.headers.Authorization)).toEqual(['Bearer tok', undefined]);
   });
 
   it('por defecto usa el fetch global', async () => {
